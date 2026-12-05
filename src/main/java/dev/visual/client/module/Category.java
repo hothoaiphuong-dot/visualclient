@@ -1,7 +1,7 @@
 package dev.visual.client.module;
 
 public enum Category {
-    HUD("HUD"), THEME("Theme");
+    HUD("HUD"), VISUAL("Visuals"), THEME("Theme");
 
     public final String label;
 

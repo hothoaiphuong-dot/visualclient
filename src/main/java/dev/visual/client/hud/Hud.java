@@ -43,6 +43,39 @@ public final class Hud {
         if (ModuleManager.LIST.enabled) list(c, tr, sw + off("List X"), off("List Y"));
     }
 
+    /** Phu mau bau troi + vien sang (ve duoi cac phan HUD khac). */
+    public static void renderSky(DrawContext c, RenderTickCounter tick) {
+        Module m = ModuleManager.SKY;
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (m == null || !m.enabled || mc.player == null) return;
+        int sw = c.getScaledWindowWidth(), sh = c.getScaledWindowHeight();
+        float s = (float) m.num("Strength") / 100f;
+        double time = System.currentTimeMillis() / 1000.0;
+        int top, bot;
+        switch ((int) m.num("Mode")) {
+            case 1 -> { top = 0xFFFF8A3D; bot = 0xFFC13CFF; }
+            case 2 -> { top = 0xFF1B2CB0; bot = 0xFF05030F; }
+            case 3 -> {
+                float k = (float) (0.5 + 0.5 * Math.sin(time * 0.5));
+                top = Gfx.lerp(0xFF2BFFB0, 0xFF7B4DFF, k);
+                bot = Gfx.lerp(0xFF7B4DFF, 0xFF2BD0FF, k);
+            }
+            default -> { top = Gfx.accent(0); bot = Gfx.accent(2f); }
+        }
+        c.fillGradient(0, 0, sw, sh, Gfx.withAlpha(top, (int) (255 * s)), Gfx.withAlpha(bot, (int) (255 * s * 0.7f)));
+        if (m.bool("Vignette")) {
+            int acc = Gfx.accent(1f), th = 48;
+            for (int i = 0; i < th; i++) {
+                float k = 1f - i / (float) th;
+                int col = Gfx.withAlpha(acc, (int) (170 * s * 1.6f * k * k));
+                c.fill(0, i, sw, i + 1, col);
+                c.fill(0, sh - i - 1, sw, sh - i, col);
+                c.fill(i, 0, i + 1, sh, col);
+                c.fill(sw - i - 1, 0, sw - i, sh, col);
+            }
+        }
+    }
+
     private static int off(String n) {
         return (int) ModuleManager.LAYOUT.num(n);
     }
@@ -184,7 +217,7 @@ public final class Hud {
     private static void list(DrawContext c, TextRenderer tr, int sw, int yOff) {
         boolean bg = ModuleManager.LIST.bool("Background");
         List<Module> en = ModuleManager.all().stream()
-                .filter(m -> m.enabled && m.category == Category.HUD && m != ModuleManager.LIST)
+                .filter(m -> m.enabled && m.category != Category.THEME && m != ModuleManager.LIST)
                 .sorted(Comparator.comparingInt((Module m) -> -tr.getWidth(m.name)))
                 .toList();
         int y = 6 + yOff, i = 0;

@@ -9,6 +9,7 @@ public final class ModuleManager {
     private static final List<Module> ALL = new ArrayList<>();
 
     public static Module WATERMARK, INFO, COORDS, KEYS, ARMOR, LIST, THEME, LAYOUT;
+    public static Module TRAIL, AURA, HALO, WINGS, DEATH, HIT, RINGS, FLIES, SKY;
 
     private ModuleManager() {}
 
@@ -36,6 +37,46 @@ public final class ModuleManager {
 
         LIST = reg(new Module("Module List", "Danh sach module dang bat", Category.HUD, true, true)
                 .add(Setting.bool("Background", true)));
+
+        String[] st = dev.visual.client.fx.Fx.STYLES;
+        TRAIL = reg(new Module("Player Trail", "Vet hieu ung phia sau khi di chuyen", Category.VISUAL, true, false)
+                .add(Setting.mode("Style", 0, st))
+                .add(Setting.slider("Density", 3, 1, 10, 1))
+                .add(Setting.slider("Size", 1, 0.5, 2, 0.1)));
+        AURA = reg(new Module("Hand Aura", "Vong sang xoay quanh tay cam", Category.VISUAL, true, false)
+                .add(Setting.mode("Style", 0, st))
+                .add(Setting.slider("Density", 4, 1, 12, 1))
+                .add(Setting.slider("Size", 1, 0.5, 2, 0.1)));
+        HALO = reg(new Module("Halo", "Vong sang tren dau", Category.VISUAL, true, false)
+                .add(Setting.mode("Style", 0, st))
+                .add(Setting.slider("Points", 14, 6, 32, 1))
+                .add(Setting.slider("Radius", 0.35, 0.2, 0.7, 0.05))
+                .add(Setting.slider("Height", 0.3, 0.1, 0.8, 0.05))
+                .add(Setting.slider("Size", 0.8, 0.5, 2, 0.1)));
+        WINGS = reg(new Module("Wings", "Canh anh sang phia sau lung", Category.VISUAL, true, false)
+                .add(Setting.mode("Style", 0, st))
+                .add(Setting.slider("Density", 14, 4, 40, 1))
+                .add(Setting.slider("Size", 1, 0.6, 1.8, 0.1))
+                .add(Setting.slider("Flap Speed", 4, 1, 10, 1)));
+        DEATH = reg(new Module("Death Animation", "Hieu ung khi nguoi/quai chet", Category.VISUAL, true, false)
+                .add(Setting.mode("Effect", 0, "Soul Rise", "Burst", "Ring Wave"))
+                .add(Setting.mode("Style", 0, st))
+                .add(Setting.slider("Range", 32, 8, 48, 4))
+                .add(Setting.bool("Players Only", false)));
+        HIT = reg(new Module("Hit Sparks", "Tia sang khi danh trung", Category.VISUAL, true, false)
+                .add(Setting.mode("Style", 0, st))
+                .add(Setting.slider("Amount", 14, 4, 40, 1)));
+        RINGS = reg(new Module("Step Rings", "Vong song duoi chan khi chay", Category.VISUAL, true, false)
+                .add(Setting.mode("Style", 0, st))
+                .add(Setting.slider("Size", 1, 0.5, 2, 0.1))
+                .add(Setting.bool("Only Sprinting", false)));
+        FLIES = reg(new Module("Fireflies", "Dom dom / hat sang bay quanh ban", Category.VISUAL, true, false)
+                .add(Setting.mode("Style", 0, st))
+                .add(Setting.slider("Density", 2, 1, 8, 1)));
+        SKY = reg(new Module("Sky Tint", "Phu mau bau troi + vien sang man hinh", Category.VISUAL, true, false)
+                .add(Setting.mode("Mode", 0, "Theme", "Sunset", "Night", "Aurora"))
+                .add(Setting.slider("Strength", 20, 5, 60, 1))
+                .add(Setting.bool("Vignette", true)));
 
         THEME = reg(new Module("Appearance", "Theme, gradient, kieu panel", Category.THEME, false, true)
                 .add(Setting.mode("Preset", 1, dev.visual.client.render.Gfx.PRESETS))
