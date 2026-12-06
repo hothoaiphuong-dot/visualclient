@@ -1,0 +1,949 @@
+Compiled from "FxRender.java"
+public final class dev.visual.client.fx.FxRender {
+  private static final java.util.ArrayList<dev.visual.client.fx.FxRender$P> LIST;
+
+  private static final java.util.Random R;
+
+  public static long spawned;
+
+  public static long lastTick;
+
+  private dev.visual.client.fx.FxRender();
+    Code:
+       0: aload_0
+       1: invokespecial #28                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static int alive();
+    Code:
+       0: getstatic     #34                 // Field LIST:Ljava/util/ArrayList;
+       3: invokevirtual #39                 // Method java/util/ArrayList.size:()I
+       6: ireturn
+
+  static void add(int, double, double, double, double, double, double, int, float, int);
+    Code:
+       0: getstatic     #53                 // Field spawned:J
+       3: lconst_1
+       4: ladd
+       5: putstatic     #53                 // Field spawned:J
+       8: getstatic     #34                 // Field LIST:Ljava/util/ArrayList;
+      11: invokevirtual #39                 // Method java/util/ArrayList.size:()I
+      14: sipush        1400
+      17: if_icmplt     21
+      20: return
+      21: new           #9                  // class dev/visual/client/fx/FxRender$P
+      24: dup
+      25: invokespecial #54                 // Method dev/visual/client/fx/FxRender$P."<init>":()V
+      28: astore        16
+      30: aload         16
+      32: dload_1
+      33: putfield      #57                 // Field dev/visual/client/fx/FxRender$P.x:D
+      36: aload         16
+      38: dload_3
+      39: putfield      #59                 // Field dev/visual/client/fx/FxRender$P.y:D
+      42: aload         16
+      44: dload         5
+      46: putfield      #61                 // Field dev/visual/client/fx/FxRender$P.z:D
+      49: aload         16
+      51: dload         7
+      53: putfield      #63                 // Field dev/visual/client/fx/FxRender$P.vx:D
+      56: aload         16
+      58: dload         9
+      60: putfield      #65                 // Field dev/visual/client/fx/FxRender$P.vy:D
+      63: aload         16
+      65: dload         11
+      67: putfield      #67                 // Field dev/visual/client/fx/FxRender$P.vz:D
+      70: iload_0
+      71: tableswitch   { // 1 to 4
+                     1: 100
+                     2: 110
+                     3: 148
+                     4: 172
+               default: 182
+          }
+     100: aload         16
+     102: ldc           #68                 // int 16777215
+     104: putfield      #71                 // Field dev/visual/client/fx/FxRender$P.rgb:I
+     107: goto          192
+     110: aload         16
+     112: sipush        -10934
+     115: ldc           #72                 // int -46566
+     117: getstatic     #74                 // Field R:Ljava/util/Random;
+     120: invokevirtual #80                 // Method java/util/Random.nextFloat:()F
+     123: invokestatic  #86                 // Method dev/visual/client/render/Gfx.lerp:(IIF)I
+     126: ldc           #68                 // int 16777215
+     128: iand
+     129: putfield      #71                 // Field dev/visual/client/fx/FxRender$P.rgb:I
+     132: aload         16
+     134: dup
+     135: getfield      #65                 // Field dev/visual/client/fx/FxRender$P.vy:D
+     138: ldc2_w        #87                 // double 0.02d
+     141: dadd
+     142: putfield      #65                 // Field dev/visual/client/fx/FxRender$P.vy:D
+     145: goto          192
+     148: aload         16
+     150: ldc           #89                 // int -11541505
+     152: ldc           #90                 // int -6621697
+     154: getstatic     #74                 // Field R:Ljava/util/Random;
+     157: invokevirtual #80                 // Method java/util/Random.nextFloat:()F
+     160: invokestatic  #86                 // Method dev/visual/client/render/Gfx.lerp:(IIF)I
+     163: ldc           #68                 // int 16777215
+     165: iand
+     166: putfield      #71                 // Field dev/visual/client/fx/FxRender$P.rgb:I
+     169: goto          192
+     172: aload         16
+     174: ldc           #91                 // int 16731533
+     176: putfield      #71                 // Field dev/visual/client/fx/FxRender$P.rgb:I
+     179: goto          192
+     182: aload         16
+     184: iload         13
+     186: ldc           #68                 // int 16777215
+     188: iand
+     189: putfield      #71                 // Field dev/visual/client/fx/FxRender$P.rgb:I
+     192: aload         16
+     194: ldc           #92                 // float 0.07f
+     196: fload         14
+     198: fmul
+     199: putfield      #95                 // Field dev/visual/client/fx/FxRender$P.size:F
+     202: aload         16
+     204: iload         15
+     206: ifle          214
+     209: iload         15
+     211: goto          225
+     214: bipush        24
+     216: getstatic     #74                 // Field R:Ljava/util/Random;
+     219: bipush        16
+     221: invokevirtual #99                 // Method java/util/Random.nextInt:(I)I
+     224: iadd
+     225: putfield      #101                // Field dev/visual/client/fx/FxRender$P.life:I
+     228: getstatic     #34                 // Field LIST:Ljava/util/ArrayList;
+     231: aload         16
+     233: invokevirtual #104                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+     236: pop
+     237: return
+
+  static void update();
+    Code:
+       0: getstatic     #34                 // Field LIST:Ljava/util/ArrayList;
+       3: invokevirtual #111                // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+       6: astore_0
+       7: aload_0
+       8: invokeinterface #117,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      13: ifeq          114
+      16: aload_0
+      17: invokeinterface #121,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      22: checkcast     #9                  // class dev/visual/client/fx/FxRender$P
+      25: astore_1
+      26: aload_1
+      27: dup
+      28: getfield      #124                // Field dev/visual/client/fx/FxRender$P.age:I
+      31: iconst_1
+      32: iadd
+      33: putfield      #124                // Field dev/visual/client/fx/FxRender$P.age:I
+      36: aload_1
+      37: dup
+      38: getfield      #57                 // Field dev/visual/client/fx/FxRender$P.x:D
+      41: aload_1
+      42: getfield      #63                 // Field dev/visual/client/fx/FxRender$P.vx:D
+      45: dadd
+      46: putfield      #57                 // Field dev/visual/client/fx/FxRender$P.x:D
+      49: aload_1
+      50: dup
+      51: getfield      #59                 // Field dev/visual/client/fx/FxRender$P.y:D
+      54: aload_1
+      55: getfield      #65                 // Field dev/visual/client/fx/FxRender$P.vy:D
+      58: dadd
+      59: putfield      #59                 // Field dev/visual/client/fx/FxRender$P.y:D
+      62: aload_1
+      63: dup
+      64: getfield      #61                 // Field dev/visual/client/fx/FxRender$P.z:D
+      67: aload_1
+      68: getfield      #67                 // Field dev/visual/client/fx/FxRender$P.vz:D
+      71: dadd
+      72: putfield      #61                 // Field dev/visual/client/fx/FxRender$P.z:D
+      75: aload_1
+      76: dup
+      77: getfield      #63                 // Field dev/visual/client/fx/FxRender$P.vx:D
+      80: ldc2_w        #125                // double 0.94d
+      83: dmul
+      84: putfield      #63                 // Field dev/visual/client/fx/FxRender$P.vx:D
+      87: aload_1
+      88: dup
+      89: getfield      #65                 // Field dev/visual/client/fx/FxRender$P.vy:D
+      92: ldc2_w        #125                // double 0.94d
+      95: dmul
+      96: putfield      #65                 // Field dev/visual/client/fx/FxRender$P.vy:D
+      99: aload_1
+     100: dup
+     101: getfield      #67                 // Field dev/visual/client/fx/FxRender$P.vz:D
+     104: ldc2_w        #125                // double 0.94d
+     107: dmul
+     108: putfield      #67                 // Field dev/visual/client/fx/FxRender$P.vz:D
+     111: goto          7
+     114: getstatic     #34                 // Field LIST:Ljava/util/ArrayList;
+     117: invokedynamic #144,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+     122: invokevirtual #148                // Method java/util/ArrayList.removeIf:(Ljava/util/function/Predicate;)Z
+     125: pop
+     126: return
+
+  private static dev.visual.client.fx.FxRender$Cam camera(net.minecraft.class_332, net.minecraft.class_310, double);
+    Code:
+       0: aload_1
+       1: getfield      #159                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+       4: astore        4
+       6: new           #7                  // class dev/visual/client/fx/FxRender$Cam
+       9: dup
+      10: invokespecial #160                // Method dev/visual/client/fx/FxRender$Cam."<init>":()V
+      13: astore        5
+      15: aload         5
+      17: aload_0
+      18: invokevirtual #165                // Method net/minecraft/class_332.method_51421:()I
+      21: putfield      #168                // Field dev/visual/client/fx/FxRender$Cam.sw:I
+      24: aload         5
+      26: aload_0
+      27: invokevirtual #171                // Method net/minecraft/class_332.method_51443:()I
+      30: putfield      #174                // Field dev/visual/client/fx/FxRender$Cam.sh:I
+      33: aload         4
+      35: dload_2
+      36: d2f
+      37: invokevirtual #180                // Method net/minecraft/class_746.method_30950:(F)Lnet/minecraft/class_243;
+      40: astore        6
+      42: aload         5
+      44: aload         6
+      46: getfield      #185                // Field net/minecraft/class_243.field_1352:D
+      49: putfield      #188                // Field dev/visual/client/fx/FxRender$Cam.feetX:D
+      52: aload         5
+      54: aload         6
+      56: getfield      #191                // Field net/minecraft/class_243.field_1351:D
+      59: putfield      #194                // Field dev/visual/client/fx/FxRender$Cam.feetY:D
+      62: aload         5
+      64: aload         6
+      66: getfield      #197                // Field net/minecraft/class_243.field_1350:D
+      69: putfield      #200                // Field dev/visual/client/fx/FxRender$Cam.feetZ:D
+      72: aload         5
+      74: aload         4
+      76: invokevirtual #204                // Method net/minecraft/class_746.method_23320:()D
+      79: aload         4
+      81: invokevirtual #207                // Method net/minecraft/class_746.method_23318:()D
+      84: dsub
+      85: putfield      #210                // Field dev/visual/client/fx/FxRender$Cam.eyeOff:D
+      88: aload         6
+      90: getfield      #185                // Field net/minecraft/class_243.field_1352:D
+      93: dstore        7
+      95: aload         6
+      97: getfield      #191                // Field net/minecraft/class_243.field_1351:D
+     100: aload         5
+     102: getfield      #210                // Field dev/visual/client/fx/FxRender$Cam.eyeOff:D
+     105: dadd
+     106: dstore        9
+     108: aload         6
+     110: getfield      #197                // Field net/minecraft/class_243.field_1350:D
+     113: dstore        11
+     115: aload         4
+     117: invokevirtual #213                // Method net/minecraft/class_746.method_36454:()F
+     120: f2d
+     121: invokestatic  #219                // Method java/lang/Math.toRadians:(D)D
+     124: dstore        13
+     126: aload         4
+     128: invokevirtual #222                // Method net/minecraft/class_746.method_36455:()F
+     131: f2d
+     132: invokestatic  #219                // Method java/lang/Math.toRadians:(D)D
+     135: dstore        15
+     137: dload         13
+     139: invokestatic  #225                // Method java/lang/Math.sin:(D)D
+     142: dneg
+     143: dload         15
+     145: invokestatic  #228                // Method java/lang/Math.cos:(D)D
+     148: dmul
+     149: dstore        17
+     151: dload         15
+     153: invokestatic  #225                // Method java/lang/Math.sin:(D)D
+     156: dneg
+     157: dstore        19
+     159: dload         13
+     161: invokestatic  #228                // Method java/lang/Math.cos:(D)D
+     164: dload         15
+     166: invokestatic  #228                // Method java/lang/Math.cos:(D)D
+     169: dmul
+     170: dstore        21
+     172: aload         5
+     174: dload         7
+     176: putfield      #231                // Field dev/visual/client/fx/FxRender$Cam.cx:D
+     179: aload         5
+     181: dload         9
+     183: putfield      #234                // Field dev/visual/client/fx/FxRender$Cam.cy:D
+     186: aload         5
+     188: dload         11
+     190: putfield      #237                // Field dev/visual/client/fx/FxRender$Cam.cz:D
+     193: aload_1
+     194: getfield      #241                // Field net/minecraft/class_310.field_1690:Lnet/minecraft/class_315;
+     197: invokevirtual #247                // Method net/minecraft/class_315.method_31044:()Lnet/minecraft/class_5498;
+     200: astore        23
+     202: aload         23
+     204: invokevirtual #252                // Method net/minecraft/class_5498.method_31034:()Z
+     207: ifne          317
+     210: ldc2_w        #253                // double 4.0d
+     213: dstore        24
+     215: aload         23
+     217: invokevirtual #257                // Method net/minecraft/class_5498.method_31035:()Z
+     220: ifeq          278
+     223: aload         5
+     225: dload         7
+     227: dload         17
+     229: dload         24
+     231: dmul
+     232: dadd
+     233: putfield      #231                // Field dev/visual/client/fx/FxRender$Cam.cx:D
+     236: aload         5
+     238: dload         9
+     240: dload         19
+     242: dload         24
+     244: dmul
+     245: dadd
+     246: putfield      #234                // Field dev/visual/client/fx/FxRender$Cam.cy:D
+     249: aload         5
+     251: dload         11
+     253: dload         21
+     255: dload         24
+     257: dmul
+     258: dadd
+     259: putfield      #237                // Field dev/visual/client/fx/FxRender$Cam.cz:D
+     262: dload         13
+     264: ldc2_w        #258                // double 3.141592653589793d
+     267: dadd
+     268: dstore        13
+     270: dload         15
+     272: dneg
+     273: dstore        15
+     275: goto          317
+     278: aload         5
+     280: dload         7
+     282: dload         17
+     284: dload         24
+     286: dmul
+     287: dsub
+     288: putfield      #231                // Field dev/visual/client/fx/FxRender$Cam.cx:D
+     291: aload         5
+     293: dload         9
+     295: dload         19
+     297: dload         24
+     299: dmul
+     300: dsub
+     301: putfield      #234                // Field dev/visual/client/fx/FxRender$Cam.cy:D
+     304: aload         5
+     306: dload         11
+     308: dload         21
+     310: dload         24
+     312: dmul
+     313: dsub
+     314: putfield      #237                // Field dev/visual/client/fx/FxRender$Cam.cz:D
+     317: aload         5
+     319: dload         13
+     321: invokestatic  #225                // Method java/lang/Math.sin:(D)D
+     324: dneg
+     325: dload         15
+     327: invokestatic  #228                // Method java/lang/Math.cos:(D)D
+     330: dmul
+     331: putfield      #262                // Field dev/visual/client/fx/FxRender$Cam.fx:D
+     334: aload         5
+     336: dload         15
+     338: invokestatic  #225                // Method java/lang/Math.sin:(D)D
+     341: dneg
+     342: putfield      #265                // Field dev/visual/client/fx/FxRender$Cam.fy:D
+     345: aload         5
+     347: dload         13
+     349: invokestatic  #228                // Method java/lang/Math.cos:(D)D
+     352: dload         15
+     354: invokestatic  #228                // Method java/lang/Math.cos:(D)D
+     357: dmul
+     358: putfield      #268                // Field dev/visual/client/fx/FxRender$Cam.fz:D
+     361: aload         5
+     363: dload         13
+     365: invokestatic  #228                // Method java/lang/Math.cos:(D)D
+     368: dneg
+     369: putfield      #271                // Field dev/visual/client/fx/FxRender$Cam.rx:D
+     372: aload         5
+     374: dload         13
+     376: invokestatic  #225                // Method java/lang/Math.sin:(D)D
+     379: dneg
+     380: putfield      #274                // Field dev/visual/client/fx/FxRender$Cam.rz:D
+     383: aload         5
+     385: aload         5
+     387: getfield      #274                // Field dev/visual/client/fx/FxRender$Cam.rz:D
+     390: dneg
+     391: aload         5
+     393: getfield      #265                // Field dev/visual/client/fx/FxRender$Cam.fy:D
+     396: dmul
+     397: putfield      #277                // Field dev/visual/client/fx/FxRender$Cam.ux:D
+     400: aload         5
+     402: aload         5
+     404: getfield      #274                // Field dev/visual/client/fx/FxRender$Cam.rz:D
+     407: aload         5
+     409: getfield      #262                // Field dev/visual/client/fx/FxRender$Cam.fx:D
+     412: dmul
+     413: aload         5
+     415: getfield      #271                // Field dev/visual/client/fx/FxRender$Cam.rx:D
+     418: aload         5
+     420: getfield      #268                // Field dev/visual/client/fx/FxRender$Cam.fz:D
+     423: dmul
+     424: dsub
+     425: putfield      #280                // Field dev/visual/client/fx/FxRender$Cam.uy:D
+     428: aload         5
+     430: aload         5
+     432: getfield      #271                // Field dev/visual/client/fx/FxRender$Cam.rx:D
+     435: aload         5
+     437: getfield      #265                // Field dev/visual/client/fx/FxRender$Cam.fy:D
+     440: dmul
+     441: putfield      #283                // Field dev/visual/client/fx/FxRender$Cam.uz:D
+     444: aload         5
+     446: aload_1
+     447: getfield      #241                // Field net/minecraft/class_310.field_1690:Lnet/minecraft/class_315;
+     450: invokevirtual #287                // Method net/minecraft/class_315.method_41808:()Lnet/minecraft/class_7172;
+     453: invokevirtual #292                // Method net/minecraft/class_7172.method_41753:()Ljava/lang/Object;
+     456: checkcast     #294                // class java/lang/Integer
+     459: invokevirtual #297                // Method java/lang/Integer.intValue:()I
+     462: i2d
+     463: ldc2_w        #298                // double 2.0d
+     466: ddiv
+     467: invokestatic  #219                // Method java/lang/Math.toRadians:(D)D
+     470: invokestatic  #302                // Method java/lang/Math.tan:(D)D
+     473: putfield      #305                // Field dev/visual/client/fx/FxRender$Cam.th:D
+     476: aload         5
+     478: aload         5
+     480: getfield      #168                // Field dev/visual/client/fx/FxRender$Cam.sw:I
+     483: i2d
+     484: aload         5
+     486: getfield      #174                // Field dev/visual/client/fx/FxRender$Cam.sh:I
+     489: i2d
+     490: ddiv
+     491: putfield      #308                // Field dev/visual/client/fx/FxRender$Cam.aspect:D
+     494: aload         5
+     496: areturn
+
+  public static void render(net.minecraft.class_332, net.minecraft.class_310);
+    Code:
+       0: aload_1
+       1: getfield      #159                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+       4: ifnonnull     8
+       7: return
+       8: getstatic     #334                // Field dev/visual/client/module/ModuleManager.WINGS:Ldev/visual/client/module/Module;
+      11: getfield      #340                // Field dev/visual/client/module/Module.enabled:Z
+      14: ifeq          29
+      17: getstatic     #334                // Field dev/visual/client/module/ModuleManager.WINGS:Ldev/visual/client/module/Module;
+      20: ldc_w         #342                // String Model
+      23: invokevirtual #346                // Method dev/visual/client/module/Module.bool:(Ljava/lang/String;)Z
+      26: ifne          50
+      29: getstatic     #349                // Field dev/visual/client/module/ModuleManager.HALO:Ldev/visual/client/module/Module;
+      32: getfield      #340                // Field dev/visual/client/module/Module.enabled:Z
+      35: ifeq          54
+      38: getstatic     #349                // Field dev/visual/client/module/ModuleManager.HALO:Ldev/visual/client/module/Module;
+      41: ldc_w         #342                // String Model
+      44: invokevirtual #346                // Method dev/visual/client/module/Module.bool:(Ljava/lang/String;)Z
+      47: ifeq          54
+      50: iconst_1
+      51: goto          55
+      54: iconst_0
+      55: istore_2
+      56: getstatic     #34                 // Field LIST:Ljava/util/ArrayList;
+      59: invokevirtual #352                // Method java/util/ArrayList.isEmpty:()Z
+      62: ifeq          70
+      65: iload_2
+      66: ifne          70
+      69: return
+      70: dconst_0
+      71: dconst_1
+      72: invokestatic  #358                // Method java/lang/System.nanoTime:()J
+      75: getstatic     #360                // Field lastTick:J
+      78: lsub
+      79: l2d
+      80: ldc2_w        #361                // double 5.0E7d
+      83: ddiv
+      84: invokestatic  #366                // Method java/lang/Math.min:(DD)D
+      87: invokestatic  #369                // Method java/lang/Math.max:(DD)D
+      90: dstore_3
+      91: aload_0
+      92: aload_1
+      93: dload_3
+      94: invokestatic  #371                // Method camera:(Lnet/minecraft/class_332;Lnet/minecraft/class_310;D)Ldev/visual/client/fx/FxRender$Cam;
+      97: astore        5
+      99: aload         5
+     101: getfield      #168                // Field dev/visual/client/fx/FxRender$Cam.sw:I
+     104: istore        6
+     106: aload         5
+     108: getfield      #174                // Field dev/visual/client/fx/FxRender$Cam.sh:I
+     111: istore        7
+     113: iload_2
+     114: ifeq          125
+     117: aload_0
+     118: aload_1
+     119: aload         5
+     121: dload_3
+     122: invokestatic  #376                // Method dev/visual/client/fx/Models.render:(Lnet/minecraft/class_332;Lnet/minecraft/class_310;Ldev/visual/client/fx/FxRender$Cam;D)V
+     125: iconst_3
+     126: newarray       double
+     128: astore        8
+     130: getstatic     #34                 // Field LIST:Ljava/util/ArrayList;
+     133: invokevirtual #111                // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+     136: astore        9
+     138: aload         9
+     140: invokeinterface #117,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     145: ifeq          558
+     148: aload         9
+     150: invokeinterface #121,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     155: checkcast     #9                  // class dev/visual/client/fx/FxRender$P
+     158: astore        10
+     160: aload         5
+     162: aload         10
+     164: getfield      #57                 // Field dev/visual/client/fx/FxRender$P.x:D
+     167: aload         10
+     169: getfield      #63                 // Field dev/visual/client/fx/FxRender$P.vx:D
+     172: dload_3
+     173: dmul
+     174: dadd
+     175: aload         10
+     177: getfield      #59                 // Field dev/visual/client/fx/FxRender$P.y:D
+     180: aload         10
+     182: getfield      #65                 // Field dev/visual/client/fx/FxRender$P.vy:D
+     185: dload_3
+     186: dmul
+     187: dadd
+     188: aload         10
+     190: getfield      #61                 // Field dev/visual/client/fx/FxRender$P.z:D
+     193: aload         10
+     195: getfield      #67                 // Field dev/visual/client/fx/FxRender$P.vz:D
+     198: dload_3
+     199: dmul
+     200: dadd
+     201: aload         8
+     203: invokevirtual #382                // Method dev/visual/client/fx/FxRender$Cam.project:(DDD[D)Z
+     206: ifne          212
+     209: goto          138
+     212: aload         8
+     214: iconst_0
+     215: daload
+     216: dstore        11
+     218: aload         8
+     220: iconst_1
+     221: daload
+     222: dstore        13
+     224: aload         8
+     226: iconst_2
+     227: daload
+     228: dstore        15
+     230: dload         11
+     232: ldc2_w        #383                // double -30.0d
+     235: dcmpg
+     236: iflt          138
+     239: dload         11
+     241: iload         6
+     243: bipush        30
+     245: iadd
+     246: i2d
+     247: dcmpl
+     248: ifgt          138
+     251: dload         13
+     253: ldc2_w        #383                // double -30.0d
+     256: dcmpg
+     257: iflt          138
+     260: dload         13
+     262: iload         7
+     264: bipush        30
+     266: iadd
+     267: i2d
+     268: dcmpl
+     269: ifle          275
+     272: goto          138
+     275: aload         10
+     277: getfield      #95                 // Field dev/visual/client/fx/FxRender$P.size:F
+     280: f2d
+     281: dload         15
+     283: aload         5
+     285: getfield      #305                // Field dev/visual/client/fx/FxRender$Cam.th:D
+     288: dmul
+     289: ddiv
+     290: iload         7
+     292: i2d
+     293: dmul
+     294: ldc2_w        #298                // double 2.0d
+     297: ddiv
+     298: dstore        17
+     300: ldc2_w        #298                // double 2.0d
+     303: iload         7
+     305: i2d
+     306: ldc2_w        #385                // double 0.05d
+     309: dmul
+     310: dload         17
+     312: invokestatic  #366                // Method java/lang/Math.min:(DD)D
+     315: invokestatic  #369                // Method java/lang/Math.max:(DD)D
+     318: d2i
+     319: istore        19
+     321: fconst_1
+     322: aload         10
+     324: getfield      #124                // Field dev/visual/client/fx/FxRender$P.age:I
+     327: i2d
+     328: dload_3
+     329: dadd
+     330: aload         10
+     332: getfield      #101                // Field dev/visual/client/fx/FxRender$P.life:I
+     335: i2d
+     336: ddiv
+     337: d2f
+     338: fsub
+     339: fstore        20
+     341: fconst_1
+     342: fload         20
+     344: ldc_w         #387                // float 2.2f
+     347: fmul
+     348: invokestatic  #390                // Method java/lang/Math.min:(FF)F
+     351: fstore        21
+     353: fload         21
+     355: ldc_w         #391                // float 0.02f
+     358: fcmpg
+     359: ifgt          365
+     362: goto          138
+     365: ldc_w         #392                // int -16777216
+     368: aload         10
+     370: getfield      #71                 // Field dev/visual/client/fx/FxRender$P.rgb:I
+     373: ior
+     374: istore        22
+     376: dload         11
+     378: d2i
+     379: istore        23
+     381: dload         13
+     383: d2i
+     384: istore        24
+     386: aload_0
+     387: iload         23
+     389: iload         24
+     391: iload         19
+     393: iconst_3
+     394: imul
+     395: iload         22
+     397: ldc_w         #393                // float 255.0f
+     400: fload         21
+     402: fmul
+     403: ldc_w         #394                // float 0.1f
+     406: fmul
+     407: f2i
+     408: invokestatic  #398                // Method dev/visual/client/render/Gfx.withAlpha:(II)I
+     411: invokestatic  #402                // Method box:(Lnet/minecraft/class_332;IIII)V
+     414: aload_0
+     415: iload         23
+     417: iload         24
+     419: iload         19
+     421: i2f
+     422: ldc_w         #403                // float 1.8f
+     425: fmul
+     426: f2i
+     427: iload         22
+     429: ldc_w         #393                // float 255.0f
+     432: fload         21
+     434: fmul
+     435: ldc_w         #404                // float 0.28f
+     438: fmul
+     439: f2i
+     440: invokestatic  #398                // Method dev/visual/client/render/Gfx.withAlpha:(II)I
+     443: invokestatic  #402                // Method box:(Lnet/minecraft/class_332;IIII)V
+     446: iload         19
+     448: bipush        6
+     450: if_icmplt     498
+     453: aload_0
+     454: iload         23
+     456: iload         19
+     458: iconst_2
+     459: idiv
+     460: isub
+     461: iload         24
+     463: iload         19
+     465: iconst_2
+     466: idiv
+     467: isub
+     468: iload         19
+     470: iload         19
+     472: iload         19
+     474: iconst_2
+     475: idiv
+     476: iload         22
+     478: ldc_w         #393                // float 255.0f
+     481: fload         21
+     483: fmul
+     484: ldc_w         #405                // float 0.95f
+     487: fmul
+     488: f2i
+     489: invokestatic  #398                // Method dev/visual/client/render/Gfx.withAlpha:(II)I
+     492: invokestatic  #409                // Method dev/visual/client/render/Gfx.rrect:(Lnet/minecraft/class_332;IIIIII)V
+     495: goto          524
+     498: aload_0
+     499: iload         23
+     501: iload         24
+     503: iload         19
+     505: iload         22
+     507: ldc_w         #393                // float 255.0f
+     510: fload         21
+     512: fmul
+     513: ldc_w         #405                // float 0.95f
+     516: fmul
+     517: f2i
+     518: invokestatic  #398                // Method dev/visual/client/render/Gfx.withAlpha:(II)I
+     521: invokestatic  #402                // Method box:(Lnet/minecraft/class_332;IIII)V
+     524: aload_0
+     525: iload         23
+     527: iload         24
+     529: iconst_1
+     530: iload         19
+     532: iconst_2
+     533: idiv
+     534: invokestatic  #411                // Method java/lang/Math.max:(II)I
+     537: iconst_m1
+     538: ldc_w         #393                // float 255.0f
+     541: fload         21
+     543: fmul
+     544: ldc_w         #412                // float 0.9f
+     547: fmul
+     548: f2i
+     549: invokestatic  #398                // Method dev/visual/client/render/Gfx.withAlpha:(II)I
+     552: invokestatic  #402                // Method box:(Lnet/minecraft/class_332;IIII)V
+     555: goto          138
+     558: return
+
+  static void box(net.minecraft.class_332, int, int, int, int);
+    Code:
+       0: iload_3
+       1: iconst_2
+       2: idiv
+       3: istore        5
+       5: aload_0
+       6: iload_1
+       7: iload         5
+       9: isub
+      10: iload_2
+      11: iload         5
+      13: isub
+      14: iload_1
+      15: iload         5
+      17: isub
+      18: iload_3
+      19: iadd
+      20: iload_2
+      21: iload         5
+      23: isub
+      24: iload_3
+      25: iadd
+      26: iload         4
+      28: invokevirtual #427                // Method net/minecraft/class_332.method_25294:(IIIII)V
+      31: return
+
+  static void line(net.minecraft.class_332, dev.visual.client.fx.FxRender$Cam, double[], double[], int, float, double);
+    Code:
+       0: iconst_3
+       1: newarray       double
+       3: astore        8
+       5: iconst_3
+       6: newarray       double
+       8: astore        9
+      10: aload_1
+      11: aload_2
+      12: iconst_0
+      13: daload
+      14: aload_2
+      15: iconst_1
+      16: daload
+      17: aload_2
+      18: iconst_2
+      19: daload
+      20: aload         8
+      22: invokevirtual #382                // Method dev/visual/client/fx/FxRender$Cam.project:(DDD[D)Z
+      25: ifeq          46
+      28: aload_1
+      29: aload_3
+      30: iconst_0
+      31: daload
+      32: aload_3
+      33: iconst_1
+      34: daload
+      35: aload_3
+      36: iconst_2
+      37: daload
+      38: aload         9
+      40: invokevirtual #382                // Method dev/visual/client/fx/FxRender$Cam.project:(DDD[D)Z
+      43: ifne          47
+      46: return
+      47: aload         9
+      49: iconst_0
+      50: daload
+      51: aload         8
+      53: iconst_0
+      54: daload
+      55: dsub
+      56: dstore        10
+      58: aload         9
+      60: iconst_1
+      61: daload
+      62: aload         8
+      64: iconst_1
+      65: daload
+      66: dsub
+      67: dstore        12
+      69: dload         10
+      71: dload         12
+      73: invokestatic  #436                // Method java/lang/Math.hypot:(DD)D
+      76: dstore        14
+      78: dload         14
+      80: ldc2_w        #437                // double 3000.0d
+      83: dcmpl
+      84: ifle          88
+      87: return
+      88: aload         8
+      90: iconst_2
+      91: daload
+      92: aload         9
+      94: iconst_2
+      95: daload
+      96: dadd
+      97: ldc2_w        #298                // double 2.0d
+     100: ddiv
+     101: dstore        16
+     103: dconst_1
+     104: ldc2_w        #439                // double 8.0d
+     107: dload         6
+     109: dload         16
+     111: aload_1
+     112: getfield      #305                // Field dev/visual/client/fx/FxRender$Cam.th:D
+     115: dmul
+     116: ddiv
+     117: aload_1
+     118: getfield      #174                // Field dev/visual/client/fx/FxRender$Cam.sh:I
+     121: i2d
+     122: dmul
+     123: ldc2_w        #298                // double 2.0d
+     126: ddiv
+     127: invokestatic  #366                // Method java/lang/Math.min:(DD)D
+     130: invokestatic  #369                // Method java/lang/Math.max:(DD)D
+     133: d2i
+     134: istore        18
+     136: ldc2_w        #441                // double 180.0d
+     139: dconst_1
+     140: dload         14
+     142: dconst_1
+     143: iload         18
+     145: i2d
+     146: ldc2_w        #443                // double 0.8d
+     149: dmul
+     150: invokestatic  #369                // Method java/lang/Math.max:(DD)D
+     153: ddiv
+     154: invokestatic  #369                // Method java/lang/Math.max:(DD)D
+     157: invokestatic  #366                // Method java/lang/Math.min:(DD)D
+     160: d2i
+     161: istore        19
+     163: ldc_w         #392                // int -16777216
+     166: iload         4
+     168: ldc           #68                 // int 16777215
+     170: iand
+     171: ior
+     172: ldc_w         #393                // float 255.0f
+     175: fload         5
+     177: fmul
+     178: f2i
+     179: invokestatic  #398                // Method dev/visual/client/render/Gfx.withAlpha:(II)I
+     182: istore        20
+     184: iload         18
+     186: iconst_2
+     187: idiv
+     188: istore        21
+     190: iconst_0
+     191: istore        22
+     193: iload         22
+     195: iload         19
+     197: if_icmpgt     314
+     200: iload         22
+     202: i2d
+     203: iload         19
+     205: i2d
+     206: ddiv
+     207: dstore        23
+     209: aload         8
+     211: iconst_0
+     212: daload
+     213: dload         10
+     215: dload         23
+     217: dmul
+     218: dadd
+     219: d2i
+     220: istore        25
+     222: aload         8
+     224: iconst_1
+     225: daload
+     226: dload         12
+     228: dload         23
+     230: dmul
+     231: dadd
+     232: d2i
+     233: istore        26
+     235: iload         25
+     237: bipush        -10
+     239: if_icmplt     308
+     242: iload         26
+     244: bipush        -10
+     246: if_icmplt     308
+     249: iload         25
+     251: aload_1
+     252: getfield      #168                // Field dev/visual/client/fx/FxRender$Cam.sw:I
+     255: bipush        10
+     257: iadd
+     258: if_icmpgt     308
+     261: iload         26
+     263: aload_1
+     264: getfield      #174                // Field dev/visual/client/fx/FxRender$Cam.sh:I
+     267: bipush        10
+     269: iadd
+     270: if_icmple     276
+     273: goto          308
+     276: aload_0
+     277: iload         25
+     279: iload         21
+     281: isub
+     282: iload         26
+     284: iload         21
+     286: isub
+     287: iload         25
+     289: iload         21
+     291: isub
+     292: iload         18
+     294: iadd
+     295: iload         26
+     297: iload         21
+     299: isub
+     300: iload         18
+     302: iadd
+     303: iload         20
+     305: invokevirtual #427                // Method net/minecraft/class_332.method_25294:(IIIII)V
+     308: iinc          22, 1
+     311: goto          193
+     314: return
+
+  private static boolean lambda$update$0(dev.visual.client.fx.FxRender$P);
+    Code:
+       0: aload_0
+       1: getfield      #124                // Field dev/visual/client/fx/FxRender$P.age:I
+       4: aload_0
+       5: getfield      #101                // Field dev/visual/client/fx/FxRender$P.life:I
+       8: if_icmplt     15
+      11: iconst_1
+      12: goto          16
+      15: iconst_0
+      16: ireturn
+
+  static {};
+    Code:
+       0: new           #36                 // class java/util/ArrayList
+       3: dup
+       4: invokespecial #454                // Method java/util/ArrayList."<init>":()V
+       7: putstatic     #34                 // Field LIST:Ljava/util/ArrayList;
+      10: new           #76                 // class java/util/Random
+      13: dup
+      14: invokespecial #455                // Method java/util/Random."<init>":()V
+      17: putstatic     #74                 // Field R:Ljava/util/Random;
+      20: invokestatic  #358                // Method java/lang/System.nanoTime:()J
+      23: putstatic     #360                // Field lastTick:J
+      26: return
+}

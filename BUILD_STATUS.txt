@@ -1,0 +1,3 @@
+BUILD STATUS: NOT A MODIFIED BUILD
+
+The input is a Fabric classes JAR, not a source project. This kit intentionally does not fabricate Java source or claim to fix runtime behavior. No modified JAR is produced by this kit.

@@ -1,0 +1,230 @@
+Compiled from "Config.java"
+public final class dev.visual.client.Config {
+  private dev.visual.client.Config();
+    Code:
+       0: aload_0
+       1: invokespecial #19                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static java.nio.file.Path file();
+    Code:
+       0: invokestatic  #29                 // InterfaceMethod net/fabricmc/loader/api/FabricLoader.getInstance:()Lnet/fabricmc/loader/api/FabricLoader;
+       3: invokeinterface #32,  1           // InterfaceMethod net/fabricmc/loader/api/FabricLoader.getConfigDir:()Ljava/nio/file/Path;
+       8: ldc           #34                 // String visualclient.properties
+      10: invokeinterface #40,  2           // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+      15: areturn
+
+  public static void load();
+    Code:
+       0: new           #49                 // class java/util/Properties
+       3: dup
+       4: invokespecial #50                 // Method java/util/Properties."<init>":()V
+       7: astore_0
+       8: invokestatic  #52                 // Method file:()Ljava/nio/file/Path;
+      11: iconst_0
+      12: anewarray     #54                 // class java/nio/file/OpenOption
+      15: invokestatic  #60                 // Method java/nio/file/Files.newInputStream:(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/InputStream;
+      18: astore_1
+      19: aload_0
+      20: aload_1
+      21: invokevirtual #63                 // Method java/util/Properties.load:(Ljava/io/InputStream;)V
+      24: aload_1
+      25: ifnull        55
+      28: aload_1
+      29: invokevirtual #68                 // Method java/io/InputStream.close:()V
+      32: goto          55
+      35: astore_2
+      36: aload_1
+      37: ifnull        53
+      40: aload_1
+      41: invokevirtual #68                 // Method java/io/InputStream.close:()V
+      44: goto          53
+      47: astore_3
+      48: aload_2
+      49: aload_3
+      50: invokevirtual #72                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+      53: aload_2
+      54: athrow
+      55: goto          60
+      58: astore_1
+      59: return
+      60: invokestatic  #78                 // Method dev/visual/client/module/ModuleManager.all:()Ljava/util/List;
+      63: invokeinterface #84,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      68: astore_1
+      69: aload_1
+      70: invokeinterface #90,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      75: ifeq          261
+      78: aload_1
+      79: invokeinterface #94,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      84: checkcast     #96                 // class dev/visual/client/module/Module
+      87: astore_2
+      88: aload_0
+      89: aload_2
+      90: getfield      #100                // Field dev/visual/client/module/Module.name:Ljava/lang/String;
+      93: invokedynamic #112,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      98: invokevirtual #115                // Method java/util/Properties.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+     101: astore_3
+     102: aload_3
+     103: ifnull        137
+     106: aload_2
+     107: getfield      #119                // Field dev/visual/client/module/Module.toggleable:Z
+     110: ifeq          137
+     113: aload_2
+     114: aload_3
+     115: invokestatic  #125                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+     118: putfield      #128                // Field dev/visual/client/module/Module.enabled:Z
+     121: aload_2
+     122: aload_2
+     123: getfield      #128                // Field dev/visual/client/module/Module.enabled:Z
+     126: ifeq          133
+     129: fconst_1
+     130: goto          134
+     133: fconst_0
+     134: putfield      #134                // Field dev/visual/client/module/Module.anim:F
+     137: aload_2
+     138: getfield      #138                // Field dev/visual/client/module/Module.settings:Ljava/util/List;
+     141: invokeinterface #84,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     146: astore        4
+     148: aload         4
+     150: invokeinterface #90,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     155: ifeq          258
+     158: aload         4
+     160: invokeinterface #94,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     165: checkcast     #9                  // class dev/visual/client/module/Setting
+     168: astore        5
+     170: aload_0
+     171: aload_2
+     172: getfield      #100                // Field dev/visual/client/module/Module.name:Ljava/lang/String;
+     175: aload         5
+     177: getfield      #139                // Field dev/visual/client/module/Setting.name:Ljava/lang/String;
+     180: invokedynamic #144,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     185: invokevirtual #115                // Method java/util/Properties.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+     188: astore        6
+     190: aload         6
+     192: ifnonnull     198
+     195: goto          148
+     198: aload         5
+     200: getfield      #148                // Field dev/visual/client/module/Setting.type:Ldev/visual/client/module/Setting$Type;
+     203: getstatic     #151                // Field dev/visual/client/module/Setting$Type.BOOL:Ldev/visual/client/module/Setting$Type;
+     206: if_acmpne     240
+     209: aload         5
+     211: aload         6
+     213: invokestatic  #125                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+     216: putfield      #154                // Field dev/visual/client/module/Setting.on:Z
+     219: aload         5
+     221: aload         5
+     223: getfield      #154                // Field dev/visual/client/module/Setting.on:Z
+     226: ifeq          233
+     229: fconst_1
+     230: goto          234
+     233: fconst_0
+     234: putfield      #155                // Field dev/visual/client/module/Setting.anim:F
+     237: goto          250
+     240: aload         5
+     242: aload         6
+     244: invokestatic  #161                // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+     247: invokevirtual #165                // Method dev/visual/client/module/Setting.set:(D)V
+     250: goto          255
+     253: astore        7
+     255: goto          148
+     258: goto          69
+     261: return
+    Exception table:
+       from    to  target type
+          19    24    35   Class java/lang/Throwable
+          40    44    47   Class java/lang/Throwable
+           8    55    58   Class java/io/IOException
+         198   250   253   Class java/lang/NumberFormatException
+
+  public static void save();
+    Code:
+       0: new           #49                 // class java/util/Properties
+       3: dup
+       4: invokespecial #50                 // Method java/util/Properties."<init>":()V
+       7: astore_0
+       8: invokestatic  #78                 // Method dev/visual/client/module/ModuleManager.all:()Ljava/util/List;
+      11: invokeinterface #84,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      16: astore_1
+      17: aload_1
+      18: invokeinterface #90,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      23: ifeq          142
+      26: aload_1
+      27: invokeinterface #94,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      32: checkcast     #96                 // class dev/visual/client/module/Module
+      35: astore_2
+      36: aload_0
+      37: aload_2
+      38: getfield      #100                // Field dev/visual/client/module/Module.name:Ljava/lang/String;
+      41: invokedynamic #112,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      46: aload_2
+      47: getfield      #128                // Field dev/visual/client/module/Module.enabled:Z
+      50: invokestatic  #182                // Method java/lang/String.valueOf:(Z)Ljava/lang/String;
+      53: invokevirtual #186                // Method java/util/Properties.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+      56: pop
+      57: aload_2
+      58: getfield      #138                // Field dev/visual/client/module/Module.settings:Ljava/util/List;
+      61: invokeinterface #84,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      66: astore_3
+      67: aload_3
+      68: invokeinterface #90,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      73: ifeq          139
+      76: aload_3
+      77: invokeinterface #94,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      82: checkcast     #9                  // class dev/visual/client/module/Setting
+      85: astore        4
+      87: aload_0
+      88: aload_2
+      89: getfield      #100                // Field dev/visual/client/module/Module.name:Ljava/lang/String;
+      92: aload         4
+      94: getfield      #139                // Field dev/visual/client/module/Setting.name:Ljava/lang/String;
+      97: invokedynamic #144,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     102: aload         4
+     104: getfield      #148                // Field dev/visual/client/module/Setting.type:Ldev/visual/client/module/Setting$Type;
+     107: getstatic     #151                // Field dev/visual/client/module/Setting$Type.BOOL:Ldev/visual/client/module/Setting$Type;
+     110: if_acmpne     124
+     113: aload         4
+     115: getfield      #154                // Field dev/visual/client/module/Setting.on:Z
+     118: invokestatic  #182                // Method java/lang/String.valueOf:(Z)Ljava/lang/String;
+     121: goto          132
+     124: aload         4
+     126: getfield      #190                // Field dev/visual/client/module/Setting.value:D
+     129: invokestatic  #193                // Method java/lang/String.valueOf:(D)Ljava/lang/String;
+     132: invokevirtual #186                // Method java/util/Properties.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+     135: pop
+     136: goto          67
+     139: goto          17
+     142: invokestatic  #52                 // Method file:()Ljava/nio/file/Path;
+     145: iconst_0
+     146: anewarray     #54                 // class java/nio/file/OpenOption
+     149: invokestatic  #197                // Method java/nio/file/Files.newOutputStream:(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/OutputStream;
+     152: astore_1
+     153: aload_0
+     154: aload_1
+     155: ldc           #199                // String Visual Client
+     157: invokevirtual #203                // Method java/util/Properties.store:(Ljava/io/OutputStream;Ljava/lang/String;)V
+     160: aload_1
+     161: ifnull        191
+     164: aload_1
+     165: invokevirtual #206                // Method java/io/OutputStream.close:()V
+     168: goto          191
+     171: astore_2
+     172: aload_1
+     173: ifnull        189
+     176: aload_1
+     177: invokevirtual #206                // Method java/io/OutputStream.close:()V
+     180: goto          189
+     183: astore_3
+     184: aload_2
+     185: aload_3
+     186: invokevirtual #72                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     189: aload_2
+     190: athrow
+     191: goto          195
+     194: astore_1
+     195: return
+    Exception table:
+       from    to  target type
+         153   160   171   Class java/lang/Throwable
+         176   180   183   Class java/lang/Throwable
+         142   191   194   Class java/io/IOException
+}

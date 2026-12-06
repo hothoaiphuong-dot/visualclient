@@ -1,0 +1,1756 @@
+Compiled from "Fx.java"
+public final class dev.visual.client.fx.Fx {
+  public static final java.lang.String[] STYLES;
+
+  private static final java.util.Random R;
+
+  private static final java.util.Set<java.lang.Integer> DEAD;
+
+  private static int tick;
+
+  private static double phase;
+
+  static final double[][] WING;
+
+  public static long ticks;
+
+  private dev.visual.client.fx.Fx();
+    Code:
+       0: aload_0
+       1: invokespecial #24                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static int style(dev.visual.client.module.Module);
+    Code:
+       0: aload_0
+       1: ldc           #31                 // String Style
+       3: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+       6: d2i
+       7: ireturn
+
+  private static float f(dev.visual.client.module.Module, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+       5: d2f
+       6: freturn
+
+  private static int col(float);
+    Code:
+       0: fload_0
+       1: invokestatic  #50                 // Method dev/visual/client/render/Gfx.accent:(F)I
+       4: ldc           #51                 // int 16777215
+       6: iand
+       7: ireturn
+
+  private static void spawn(net.minecraft.class_310, int, double, double, double, double, double, double, int, float, int);
+    Code:
+       0: getstatic     #69                 // Field dev/visual/client/module/ModuleManager.THEME:Ldev/visual/client/module/Module;
+       3: ldc           #71                 // String Effect Engine
+       5: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+       8: d2i
+       9: ifne          34
+      12: iload_1
+      13: dload_2
+      14: dload         4
+      16: dload         6
+      18: dload         8
+      20: dload         10
+      22: dload         12
+      24: iload         14
+      26: fload         15
+      28: iload         16
+      30: invokestatic  #77                 // Method dev/visual/client/fx/FxRender.add:(IDDDDDDIFI)V
+      33: return
+      34: iload_1
+      35: tableswitch   { // 1 to 4
+                     1: 64
+                     2: 70
+                     3: 76
+                     4: 82
+               default: 88
+          }
+      64: getstatic     #83                 // Field net/minecraft/class_2398.field_11207:Lnet/minecraft/class_2400;
+      67: goto          102
+      70: getstatic     #86                 // Field net/minecraft/class_2398.field_11240:Lnet/minecraft/class_2400;
+      73: goto          102
+      76: getstatic     #89                 // Field net/minecraft/class_2398.field_22246:Lnet/minecraft/class_2400;
+      79: goto          102
+      82: getstatic     #92                 // Field net/minecraft/class_2398.field_11201:Lnet/minecraft/class_2400;
+      85: goto          102
+      88: new           #94                 // class net/minecraft/class_2390
+      91: dup
+      92: iload         14
+      94: ldc           #51                 // int 16777215
+      96: iand
+      97: fload         15
+      99: invokespecial #97                 // Method net/minecraft/class_2390."<init>":(IF)V
+     102: astore        17
+     104: aload_0
+     105: getfield      #105                // Field net/minecraft/class_310.field_1713:Lnet/minecraft/class_702;
+     108: aload         17
+     110: dload_2
+     111: dload         4
+     113: dload         6
+     115: dload         8
+     117: dload         10
+     119: dload         12
+     121: invokevirtual #111                // Method net/minecraft/class_702.method_3056:(Lnet/minecraft/class_2394;DDDDDD)Lnet/minecraft/class_703;
+     124: astore        18
+     126: aload         18
+     128: ifnull        143
+     131: iload         16
+     133: ifle          143
+     136: aload         18
+     138: iload         16
+     140: invokevirtual #117                // Method net/minecraft/class_703.method_3077:(I)V
+     143: return
+
+  public static void tick(net.minecraft.class_310);
+    Code:
+       0: aload_0
+       1: getfield      #127                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+       4: ifnull        21
+       7: aload_0
+       8: getfield      #131                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      11: ifnull        21
+      14: aload_0
+      15: invokevirtual #135                // Method net/minecraft/class_310.method_1493:()Z
+      18: ifeq          22
+      21: return
+      22: getstatic     #137                // Field tick:I
+      25: iconst_1
+      26: iadd
+      27: putstatic     #137                // Field tick:I
+      30: getstatic     #139                // Field ticks:J
+      33: lconst_1
+      34: ladd
+      35: putstatic     #139                // Field ticks:J
+      38: getstatic     #141                // Field phase:D
+      41: ldc2_w        #142                // double 0.35d
+      44: dadd
+      45: putstatic     #141                // Field phase:D
+      48: invokestatic  #149                // Method java/lang/System.nanoTime:()J
+      51: putstatic     #152                // Field dev/visual/client/fx/FxRender.lastTick:J
+      54: invokestatic  #155                // Method dev/visual/client/fx/FxRender.update:()V
+      57: getstatic     #69                 // Field dev/visual/client/module/ModuleManager.THEME:Ldev/visual/client/module/Module;
+      60: ldc           #157                // String Debug Info
+      62: invokevirtual #161                // Method dev/visual/client/module/Module.bool:(Ljava/lang/String;)Z
+      65: ifeq          156
+      68: getstatic     #137                // Field tick:I
+      71: bipush        100
+      73: irem
+      74: iconst_1
+      75: if_icmpne     156
+      78: aload_0
+      79: getfield      #131                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      82: ifnull        156
+      85: aload_0
+      86: getfield      #131                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      89: fconst_1
+      90: invokevirtual #167                // Method net/minecraft/class_746.method_5828:(F)Lnet/minecraft/class_243;
+      93: astore_1
+      94: aload_0
+      95: iconst_0
+      96: aload_0
+      97: getfield      #131                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+     100: invokevirtual #171                // Method net/minecraft/class_746.method_23317:()D
+     103: aload_1
+     104: getfield      #176                // Field net/minecraft/class_243.field_1352:D
+     107: ldc2_w        #177                // double 3.0d
+     110: dmul
+     111: dadd
+     112: aload_0
+     113: getfield      #131                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+     116: invokevirtual #181                // Method net/minecraft/class_746.method_23320:()D
+     119: aload_1
+     120: getfield      #184                // Field net/minecraft/class_243.field_1351:D
+     123: ldc2_w        #177                // double 3.0d
+     126: dmul
+     127: dadd
+     128: aload_0
+     129: getfield      #131                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+     132: invokevirtual #187                // Method net/minecraft/class_746.method_23321:()D
+     135: aload_1
+     136: getfield      #190                // Field net/minecraft/class_243.field_1350:D
+     139: ldc2_w        #177                // double 3.0d
+     142: dmul
+     143: dadd
+     144: dconst_0
+     145: dconst_0
+     146: dconst_0
+     147: ldc           #191                // int 16769354
+     149: ldc           #192                // float 2.5f
+     151: bipush        100
+     153: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     156: aload_0
+     157: getfield      #131                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+     160: astore_1
+     161: getstatic     #197                // Field dev/visual/client/module/ModuleManager.DEATH:Ldev/visual/client/module/Module;
+     164: getfield      #201                // Field dev/visual/client/module/Module.enabled:Z
+     167: ifeq          174
+     170: aload_0
+     171: invokestatic  #204                // Method deaths:(Lnet/minecraft/class_310;)V
+     174: aload_1
+     175: invokevirtual #207                // Method net/minecraft/class_746.method_7325:()Z
+     178: ifeq          182
+     181: return
+     182: getstatic     #210                // Field dev/visual/client/module/ModuleManager.TRAIL:Ldev/visual/client/module/Module;
+     185: getfield      #201                // Field dev/visual/client/module/Module.enabled:Z
+     188: ifeq          196
+     191: aload_0
+     192: aload_1
+     193: invokestatic  #214                // Method trail:(Lnet/minecraft/class_310;Lnet/minecraft/class_746;)V
+     196: getstatic     #217                // Field dev/visual/client/module/ModuleManager.AURA:Ldev/visual/client/module/Module;
+     199: getfield      #201                // Field dev/visual/client/module/Module.enabled:Z
+     202: ifeq          210
+     205: aload_0
+     206: aload_1
+     207: invokestatic  #220                // Method handAura:(Lnet/minecraft/class_310;Lnet/minecraft/class_746;)V
+     210: getstatic     #223                // Field dev/visual/client/module/ModuleManager.HALO:Ldev/visual/client/module/Module;
+     213: getfield      #201                // Field dev/visual/client/module/Module.enabled:Z
+     216: ifeq          224
+     219: aload_0
+     220: aload_1
+     221: invokestatic  #226                // Method halo:(Lnet/minecraft/class_310;Lnet/minecraft/class_746;)V
+     224: getstatic     #229                // Field dev/visual/client/module/ModuleManager.WINGS:Ldev/visual/client/module/Module;
+     227: getfield      #201                // Field dev/visual/client/module/Module.enabled:Z
+     230: ifeq          238
+     233: aload_0
+     234: aload_1
+     235: invokestatic  #232                // Method wings:(Lnet/minecraft/class_310;Lnet/minecraft/class_746;)V
+     238: getstatic     #235                // Field dev/visual/client/module/ModuleManager.RINGS:Ldev/visual/client/module/Module;
+     241: getfield      #201                // Field dev/visual/client/module/Module.enabled:Z
+     244: ifeq          252
+     247: aload_0
+     248: aload_1
+     249: invokestatic  #238                // Method stepRings:(Lnet/minecraft/class_310;Lnet/minecraft/class_746;)V
+     252: getstatic     #241                // Field dev/visual/client/module/ModuleManager.FLIES:Ldev/visual/client/module/Module;
+     255: getfield      #201                // Field dev/visual/client/module/Module.enabled:Z
+     258: ifeq          266
+     261: aload_0
+     262: aload_1
+     263: invokestatic  #244                // Method fireflies:(Lnet/minecraft/class_310;Lnet/minecraft/class_746;)V
+     266: return
+
+  private static boolean firstPerson(net.minecraft.class_310);
+    Code:
+       0: aload_0
+       1: getfield      #252                // Field net/minecraft/class_310.field_1690:Lnet/minecraft/class_315;
+       4: invokevirtual #258                // Method net/minecraft/class_315.method_31044:()Lnet/minecraft/class_5498;
+       7: invokevirtual #263                // Method net/minecraft/class_5498.method_31034:()Z
+      10: ireturn
+
+  private static void trail(net.minecraft.class_310, net.minecraft.class_746);
+    Code:
+       0: getstatic     #210                // Field dev/visual/client/module/ModuleManager.TRAIL:Ldev/visual/client/module/Module;
+       3: astore_2
+       4: aload_1
+       5: invokevirtual #267                // Method net/minecraft/class_746.method_18798:()Lnet/minecraft/class_243;
+       8: astore_3
+       9: aload_3
+      10: invokevirtual #270                // Method net/minecraft/class_243.method_37267:()D
+      13: ldc2_w        #271                // double 0.03d
+      16: dcmpl
+      17: ifgt          38
+      20: aload_1
+      21: invokevirtual #275                // Method net/minecraft/class_746.method_24828:()Z
+      24: ifne          42
+      27: aload_3
+      28: invokevirtual #278                // Method net/minecraft/class_243.method_1027:()D
+      31: ldc2_w        #279                // double 0.01d
+      34: dcmpl
+      35: ifle          42
+      38: iconst_1
+      39: goto          43
+      42: iconst_0
+      43: istore        4
+      45: iload         4
+      47: ifne          51
+      50: return
+      51: aload_2
+      52: ldc_w         #282                // String Density
+      55: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+      58: d2i
+      59: istore        5
+      61: aload_0
+      62: invokestatic  #284                // Method firstPerson:(Lnet/minecraft/class_310;)Z
+      65: ifeq          82
+      68: aload_2
+      69: ldc_w         #286                // String First Person
+      72: invokevirtual #161                // Method dev/visual/client/module/Module.bool:(Ljava/lang/String;)Z
+      75: ifeq          82
+      78: iconst_1
+      79: goto          83
+      82: iconst_0
+      83: istore        6
+      85: ldc2_w        #287                // double 1.0E-4d
+      88: aload_3
+      89: invokevirtual #270                // Method net/minecraft/class_243.method_37267:()D
+      92: invokestatic  #294                // Method java/lang/Math.max:(DD)D
+      95: dstore        7
+      97: aload_3
+      98: getfield      #176                // Field net/minecraft/class_243.field_1352:D
+     101: dload         7
+     103: ddiv
+     104: dstore        9
+     106: aload_3
+     107: getfield      #190                // Field net/minecraft/class_243.field_1350:D
+     110: dload         7
+     112: ddiv
+     113: dstore        11
+     115: iconst_0
+     116: istore        13
+     118: iload         13
+     120: iload         5
+     122: if_icmpge     362
+     125: iload         6
+     127: ifeq          269
+     130: getstatic     #296                // Field R:Ljava/util/Random;
+     133: invokevirtual #301                // Method java/util/Random.nextBoolean:()Z
+     136: ifeq          143
+     139: dconst_1
+     140: goto          146
+     143: ldc2_w        #302                // double -1.0d
+     146: dstore        14
+     148: dconst_1
+     149: getstatic     #296                // Field R:Ljava/util/Random;
+     152: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     155: ldc2_w        #307                // double 1.8d
+     158: dmul
+     159: dadd
+     160: dstore        16
+     162: ldc2_w        #309                // double 0.5d
+     165: getstatic     #296                // Field R:Ljava/util/Random;
+     168: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     171: dconst_1
+     172: dmul
+     173: dadd
+     174: dstore        18
+     176: aload_0
+     177: aload_2
+     178: invokestatic  #312                // Method style:(Ldev/visual/client/module/Module;)I
+     181: aload_1
+     182: invokevirtual #171                // Method net/minecraft/class_746.method_23317:()D
+     185: dload         9
+     187: dload         16
+     189: dmul
+     190: dadd
+     191: dload         11
+     193: dload         18
+     195: dmul
+     196: dload         14
+     198: dmul
+     199: dsub
+     200: aload_1
+     201: invokevirtual #181                // Method net/minecraft/class_746.method_23320:()D
+     204: ldc2_w        #313                // double 0.8d
+     207: dsub
+     208: getstatic     #296                // Field R:Ljava/util/Random;
+     211: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     214: dconst_1
+     215: dmul
+     216: dadd
+     217: aload_1
+     218: invokevirtual #187                // Method net/minecraft/class_746.method_23321:()D
+     221: dload         11
+     223: dload         16
+     225: dmul
+     226: dadd
+     227: dload         9
+     229: dload         18
+     231: dmul
+     232: dload         14
+     234: dmul
+     235: dadd
+     236: dconst_0
+     237: dconst_0
+     238: dconst_0
+     239: getstatic     #296                // Field R:Ljava/util/Random;
+     242: invokevirtual #318                // Method java/util/Random.nextFloat:()F
+     245: fconst_2
+     246: fmul
+     247: invokestatic  #320                // Method col:(F)I
+     250: aload_2
+     251: ldc_w         #322                // String Size
+     254: invokestatic  #324                // Method f:(Ldev/visual/client/module/Module;Ljava/lang/String;)F
+     257: ldc_w         #325                // float 0.8f
+     260: fmul
+     261: bipush        14
+     263: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     266: goto          356
+     269: aload_0
+     270: aload_2
+     271: invokestatic  #312                // Method style:(Ldev/visual/client/module/Module;)I
+     274: aload_1
+     275: invokevirtual #171                // Method net/minecraft/class_746.method_23317:()D
+     278: getstatic     #296                // Field R:Ljava/util/Random;
+     281: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     284: ldc2_w        #309                // double 0.5d
+     287: dsub
+     288: ldc2_w        #309                // double 0.5d
+     291: dmul
+     292: dadd
+     293: aload_1
+     294: invokevirtual #328                // Method net/minecraft/class_746.method_23318:()D
+     297: ldc2_w        #329                // double 0.1d
+     300: dadd
+     301: getstatic     #296                // Field R:Ljava/util/Random;
+     304: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     307: dconst_1
+     308: dmul
+     309: dadd
+     310: aload_1
+     311: invokevirtual #187                // Method net/minecraft/class_746.method_23321:()D
+     314: getstatic     #296                // Field R:Ljava/util/Random;
+     317: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     320: ldc2_w        #309                // double 0.5d
+     323: dsub
+     324: ldc2_w        #309                // double 0.5d
+     327: dmul
+     328: dadd
+     329: dconst_0
+     330: ldc2_w        #279                // double 0.01d
+     333: dconst_0
+     334: getstatic     #296                // Field R:Ljava/util/Random;
+     337: invokevirtual #318                // Method java/util/Random.nextFloat:()F
+     340: fconst_2
+     341: fmul
+     342: invokestatic  #320                // Method col:(F)I
+     345: aload_2
+     346: ldc_w         #322                // String Size
+     349: invokestatic  #324                // Method f:(Ldev/visual/client/module/Module;Ljava/lang/String;)F
+     352: iconst_0
+     353: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     356: iinc          13, 1
+     359: goto          118
+     362: return
+
+  private static void handAura(net.minecraft.class_310, net.minecraft.class_746);
+    Code:
+       0: getstatic     #217                // Field dev/visual/client/module/ModuleManager.AURA:Ldev/visual/client/module/Module;
+       3: astore_2
+       4: aload_1
+       5: fconst_1
+       6: invokevirtual #167                // Method net/minecraft/class_746.method_5828:(F)Lnet/minecraft/class_243;
+       9: astore_3
+      10: aload_1
+      11: invokevirtual #343                // Method net/minecraft/class_746.method_36454:()F
+      14: f2d
+      15: invokestatic  #347                // Method java/lang/Math.toRadians:(D)D
+      18: dstore        4
+      20: dload         4
+      22: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+      25: dneg
+      26: dstore        6
+      28: dload         4
+      30: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+      33: dneg
+      34: dstore        8
+      36: aload_1
+      37: invokevirtual #357                // Method net/minecraft/class_746.method_6068:()Lnet/minecraft/class_1306;
+      40: getstatic     #363                // Field net/minecraft/class_1306.field_6183:Lnet/minecraft/class_1306;
+      43: if_acmpne     50
+      46: dconst_1
+      47: goto          53
+      50: ldc2_w        #302                // double -1.0d
+      53: dstore        10
+      55: aload_1
+      56: invokevirtual #366                // Method net/minecraft/class_746.method_33571:()Lnet/minecraft/class_243;
+      59: astore        12
+      61: aload         12
+      63: getfield      #176                // Field net/minecraft/class_243.field_1352:D
+      66: aload_3
+      67: getfield      #176                // Field net/minecraft/class_243.field_1352:D
+      70: ldc2_w        #309                // double 0.5d
+      73: dmul
+      74: dadd
+      75: dload         6
+      77: ldc2_w        #367                // double 0.38d
+      80: dmul
+      81: dload         10
+      83: dmul
+      84: dadd
+      85: dstore        13
+      87: aload         12
+      89: getfield      #184                // Field net/minecraft/class_243.field_1351:D
+      92: aload_3
+      93: getfield      #184                // Field net/minecraft/class_243.field_1351:D
+      96: ldc2_w        #309                // double 0.5d
+      99: dmul
+     100: dadd
+     101: ldc2_w        #369                // double 0.32d
+     104: dsub
+     105: dstore        15
+     107: aload         12
+     109: getfield      #190                // Field net/minecraft/class_243.field_1350:D
+     112: aload_3
+     113: getfield      #190                // Field net/minecraft/class_243.field_1350:D
+     116: ldc2_w        #309                // double 0.5d
+     119: dmul
+     120: dadd
+     121: dload         8
+     123: ldc2_w        #367                // double 0.38d
+     126: dmul
+     127: dload         10
+     129: dmul
+     130: dadd
+     131: dstore        17
+     133: aload_2
+     134: ldc_w         #282                // String Density
+     137: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+     140: d2i
+     141: istore        19
+     143: iconst_0
+     144: istore        20
+     146: iload         20
+     148: iload         19
+     150: if_icmpge     264
+     153: getstatic     #141                // Field phase:D
+     156: ldc2_w        #371                // double 2.0d
+     159: dmul
+     160: iload         20
+     162: i2d
+     163: ldc2_w        #373                // double 3.141592653589793d
+     166: dmul
+     167: ldc2_w        #371                // double 2.0d
+     170: dmul
+     171: iload         19
+     173: i2d
+     174: ddiv
+     175: dadd
+     176: dstore        21
+     178: ldc2_w        #375                // double 0.13d
+     181: dstore        23
+     183: aload_0
+     184: aload_2
+     185: invokestatic  #312                // Method style:(Ldev/visual/client/module/Module;)I
+     188: dload         13
+     190: dload         6
+     192: dload         21
+     194: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     197: dmul
+     198: dload         23
+     200: dmul
+     201: dadd
+     202: dload         15
+     204: dload         21
+     206: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     209: dload         23
+     211: dmul
+     212: dadd
+     213: dload         17
+     215: dload         8
+     217: dload         21
+     219: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     222: dmul
+     223: dload         23
+     225: dmul
+     226: dadd
+     227: dconst_0
+     228: ldc2_w        #377                // double 0.004d
+     231: dconst_0
+     232: iload         20
+     234: i2f
+     235: ldc_w         #379                // float 0.3f
+     238: fmul
+     239: invokestatic  #320                // Method col:(F)I
+     242: aload_2
+     243: ldc_w         #322                // String Size
+     246: invokestatic  #324                // Method f:(Ldev/visual/client/module/Module;Ljava/lang/String;)F
+     249: ldc_w         #325                // float 0.8f
+     252: fmul
+     253: bipush        6
+     255: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     258: iinc          20, 1
+     261: goto          146
+     264: return
+
+  private static void halo(net.minecraft.class_310, net.minecraft.class_746);
+    Code:
+       0: getstatic     #223                // Field dev/visual/client/module/ModuleManager.HALO:Ldev/visual/client/module/Module;
+       3: astore_2
+       4: aload_2
+       5: ldc_w         #391                // String Model
+       8: invokevirtual #161                // Method dev/visual/client/module/Module.bool:(Ljava/lang/String;)Z
+      11: ifeq          15
+      14: return
+      15: aload_2
+      16: ldc_w         #393                // String Points
+      19: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+      22: d2i
+      23: istore_3
+      24: aload_0
+      25: invokestatic  #284                // Method firstPerson:(Lnet/minecraft/class_310;)Z
+      28: ifeq          45
+      31: aload_2
+      32: ldc_w         #286                // String First Person
+      35: invokevirtual #161                // Method dev/visual/client/module/Module.bool:(Ljava/lang/String;)Z
+      38: ifeq          45
+      41: iconst_1
+      42: goto          46
+      45: iconst_0
+      46: istore        4
+      48: iload         4
+      50: ifeq          73
+      53: ldc2_w        #394                // double 0.9d
+      56: aload_2
+      57: ldc_w         #397                // String Radius
+      60: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+      63: ldc2_w        #398                // double 2.2d
+      66: dmul
+      67: invokestatic  #294                // Method java/lang/Math.max:(DD)D
+      70: goto          80
+      73: aload_2
+      74: ldc_w         #397                // String Radius
+      77: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+      80: dstore        5
+      82: iload         4
+      84: ifeq          98
+      87: aload_1
+      88: invokevirtual #181                // Method net/minecraft/class_746.method_23320:()D
+      91: ldc2_w        #400                // double 0.45d
+      94: dadd
+      95: goto          116
+      98: aload_1
+      99: invokevirtual #328                // Method net/minecraft/class_746.method_23318:()D
+     102: aload_1
+     103: invokevirtual #404                // Method net/minecraft/class_746.method_17682:()F
+     106: f2d
+     107: dadd
+     108: aload_2
+     109: ldc_w         #406                // String Height
+     112: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+     115: dadd
+     116: dstore        7
+     118: iconst_0
+     119: istore        9
+     121: iload         9
+     123: iload_3
+     124: if_icmpge     228
+     127: getstatic     #141                // Field phase:D
+     130: ldc2_w        #407                // double 0.6d
+     133: dmul
+     134: iload         9
+     136: i2d
+     137: ldc2_w        #373                // double 3.141592653589793d
+     140: dmul
+     141: ldc2_w        #371                // double 2.0d
+     144: dmul
+     145: iload_3
+     146: i2d
+     147: ddiv
+     148: dadd
+     149: dstore        10
+     151: aload_0
+     152: aload_2
+     153: invokestatic  #312                // Method style:(Ldev/visual/client/module/Module;)I
+     156: aload_1
+     157: invokevirtual #171                // Method net/minecraft/class_746.method_23317:()D
+     160: dload         10
+     162: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     165: dload         5
+     167: dmul
+     168: dadd
+     169: dload         7
+     171: aload_1
+     172: invokevirtual #187                // Method net/minecraft/class_746.method_23321:()D
+     175: dload         10
+     177: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     180: dload         5
+     182: dmul
+     183: dadd
+     184: dconst_0
+     185: dconst_0
+     186: dconst_0
+     187: iload         9
+     189: i2f
+     190: iload_3
+     191: i2f
+     192: fdiv
+     193: fconst_2
+     194: fmul
+     195: invokestatic  #320                // Method col:(F)I
+     198: aload_2
+     199: ldc_w         #322                // String Size
+     202: invokestatic  #324                // Method f:(Ldev/visual/client/module/Module;Ljava/lang/String;)F
+     205: iload         4
+     207: ifeq          216
+     210: ldc_w         #409                // float 0.7f
+     213: goto          217
+     216: fconst_1
+     217: fmul
+     218: iconst_4
+     219: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     222: iinc          9, 1
+     225: goto          121
+     228: return
+
+  private static void wings(net.minecraft.class_310, net.minecraft.class_746);
+    Code:
+       0: getstatic     #229                // Field dev/visual/client/module/ModuleManager.WINGS:Ldev/visual/client/module/Module;
+       3: astore_2
+       4: aload_2
+       5: ldc_w         #391                // String Model
+       8: invokevirtual #161                // Method dev/visual/client/module/Module.bool:(Ljava/lang/String;)Z
+      11: ifeq          15
+      14: return
+      15: aload_0
+      16: invokestatic  #284                // Method firstPerson:(Lnet/minecraft/class_310;)Z
+      19: ifeq          36
+      22: aload_2
+      23: ldc_w         #286                // String First Person
+      26: invokevirtual #161                // Method dev/visual/client/module/Module.bool:(Ljava/lang/String;)Z
+      29: ifeq          36
+      32: iconst_1
+      33: goto          37
+      36: iconst_0
+      37: istore_3
+      38: aload_2
+      39: ldc_w         #282                // String Density
+      42: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+      45: d2i
+      46: istore        4
+      48: iload_3
+      49: ifeq          62
+      52: iconst_3
+      53: iload         4
+      55: iconst_2
+      56: idiv
+      57: invokestatic  #412                // Method java/lang/Math.max:(II)I
+      60: istore        4
+      62: aload_2
+      63: ldc_w         #322                // String Size
+      66: invokestatic  #324                // Method f:(Ldev/visual/client/module/Module;Ljava/lang/String;)F
+      69: fstore        5
+      71: iload_3
+      72: ifeq          83
+      75: aload_1
+      76: invokevirtual #343                // Method net/minecraft/class_746.method_36454:()F
+      79: f2d
+      80: goto          88
+      83: aload_1
+      84: invokevirtual #415                // Method net/minecraft/class_746.method_73188:()F
+      87: f2d
+      88: invokestatic  #347                // Method java/lang/Math.toRadians:(D)D
+      91: dstore        6
+      93: dload         6
+      95: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+      98: dneg
+      99: dstore        8
+     101: dload         6
+     103: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     106: dstore        10
+     108: dload         6
+     110: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     113: dneg
+     114: dstore        12
+     116: dload         6
+     118: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     121: dneg
+     122: dstore        14
+     124: aload_1
+     125: invokevirtual #418                // Method net/minecraft/class_746.method_5715:()Z
+     128: istore        16
+     130: iload_3
+     131: ifeq          140
+     134: ldc2_w        #419                // double 0.15d
+     137: goto          154
+     140: iload         16
+     142: ifeq          151
+     145: ldc2_w        #419                // double 0.15d
+     148: goto          154
+     151: ldc2_w        #421                // double 0.55d
+     154: dstore        17
+     156: aload_1
+     157: invokevirtual #275                // Method net/minecraft/class_746.method_24828:()Z
+     160: ifeq          169
+     163: ldc2_w        #419                // double 0.15d
+     166: goto          172
+     169: ldc2_w        #400                // double 0.45d
+     172: dstore        19
+     174: dload         17
+     176: dload         19
+     178: getstatic     #137                // Field tick:I
+     181: i2d
+     182: ldc2_w        #423                // double 0.12d
+     185: dmul
+     186: aload_2
+     187: ldc_w         #426                // String Flap Speed
+     190: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+     193: dmul
+     194: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     197: dmul
+     198: dadd
+     199: dstore        21
+     201: iload_3
+     202: ifeq          216
+     205: aload_1
+     206: invokevirtual #181                // Method net/minecraft/class_746.method_23320:()D
+     209: ldc2_w        #427                // double 0.75d
+     212: dsub
+     213: goto          235
+     216: aload_1
+     217: invokevirtual #328                // Method net/minecraft/class_746.method_23318:()D
+     220: iload         16
+     222: ifeq          231
+     225: ldc2_w        #429                // double 1.1d
+     228: goto          234
+     231: ldc2_w        #431                // double 1.3d
+     234: dadd
+     235: dstore        23
+     237: iconst_m1
+     238: istore        25
+     240: iload         25
+     242: iconst_1
+     243: if_icmpgt     558
+     246: iconst_0
+     247: istore        26
+     249: iload         26
+     251: iload         4
+     253: if_icmpge     552
+     256: getstatic     #296                // Field R:Ljava/util/Random;
+     259: getstatic     #434                // Field WING:[[D
+     262: arraylength
+     263: invokevirtual #438                // Method java/util/Random.nextInt:(I)I
+     266: istore        27
+     268: getstatic     #434                // Field WING:[[D
+     271: iload         27
+     273: aaload
+     274: astore        28
+     276: getstatic     #434                // Field WING:[[D
+     279: iload         27
+     281: iconst_1
+     282: iadd
+     283: getstatic     #434                // Field WING:[[D
+     286: arraylength
+     287: irem
+     288: aaload
+     289: astore        29
+     291: getstatic     #296                // Field R:Ljava/util/Random;
+     294: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     297: dstore        30
+     299: aload         28
+     301: iconst_0
+     302: daload
+     303: aload         29
+     305: iconst_0
+     306: daload
+     307: aload         28
+     309: iconst_0
+     310: daload
+     311: dsub
+     312: dload         30
+     314: dmul
+     315: dadd
+     316: dstore        32
+     318: aload         28
+     320: iconst_1
+     321: daload
+     322: aload         29
+     324: iconst_1
+     325: daload
+     326: aload         28
+     328: iconst_1
+     329: daload
+     330: dsub
+     331: dload         30
+     333: dmul
+     334: dadd
+     335: dstore        34
+     337: getstatic     #296                // Field R:Ljava/util/Random;
+     340: invokevirtual #318                // Method java/util/Random.nextFloat:()F
+     343: ldc_w         #439                // float 0.45f
+     346: fcmpg
+     347: ifge          388
+     350: ldc2_w        #440                // double 0.25d
+     353: ldc2_w        #427                // double 0.75d
+     356: getstatic     #296                // Field R:Ljava/util/Random;
+     359: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     362: dmul
+     363: dadd
+     364: dstore        36
+     366: ldc2_w        #329                // double 0.1d
+     369: dload         32
+     371: ldc2_w        #329                // double 0.1d
+     374: dsub
+     375: dload         36
+     377: dmul
+     378: dadd
+     379: dstore        32
+     381: dload         34
+     383: dload         36
+     385: dmul
+     386: dstore        34
+     388: dload         32
+     390: fload         5
+     392: f2d
+     393: dmul
+     394: dstore        36
+     396: iload_3
+     397: ifeq          435
+     400: iload         25
+     402: i2d
+     403: ldc2_w        #421                // double 0.55d
+     406: dload         36
+     408: dload         21
+     410: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     413: dmul
+     414: dadd
+     415: dmul
+     416: dstore        38
+     418: ldc2_w        #444                // double -1.4d
+     421: dload         36
+     423: dload         21
+     425: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     428: dmul
+     429: dadd
+     430: dstore        40
+     432: goto          467
+     435: iload         25
+     437: i2d
+     438: ldc2_w        #446                // double 0.18d
+     441: dload         36
+     443: dload         21
+     445: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     448: dmul
+     449: dadd
+     450: dmul
+     451: dstore        38
+     453: ldc2_w        #446                // double 0.18d
+     456: dload         36
+     458: dload         21
+     460: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     463: dmul
+     464: dadd
+     465: dstore        40
+     467: aload_0
+     468: aload_2
+     469: invokestatic  #312                // Method style:(Ldev/visual/client/module/Module;)I
+     472: aload_1
+     473: invokevirtual #171                // Method net/minecraft/class_746.method_23317:()D
+     476: dload         12
+     478: dload         38
+     480: dmul
+     481: dadd
+     482: dload         8
+     484: dload         40
+     486: dmul
+     487: dsub
+     488: dload         23
+     490: dload         34
+     492: fload         5
+     494: f2d
+     495: dmul
+     496: dadd
+     497: aload_1
+     498: invokevirtual #187                // Method net/minecraft/class_746.method_23321:()D
+     501: dload         14
+     503: dload         38
+     505: dmul
+     506: dadd
+     507: dload         10
+     509: dload         40
+     511: dmul
+     512: dsub
+     513: dconst_0
+     514: dconst_0
+     515: dconst_0
+     516: dload         32
+     518: d2f
+     519: ldc_w         #325                // float 0.8f
+     522: fmul
+     523: invokestatic  #320                // Method col:(F)I
+     526: iload_3
+     527: ifeq          536
+     530: ldc_w         #448                // float 0.55f
+     533: goto          539
+     536: ldc_w         #325                // float 0.8f
+     539: fload         5
+     541: fmul
+     542: iconst_4
+     543: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     546: iinc          26, 1
+     549: goto          249
+     552: iinc          25, 2
+     555: goto          240
+     558: return
+
+  private static void stepRings(net.minecraft.class_310, net.minecraft.class_746);
+    Code:
+       0: getstatic     #235                // Field dev/visual/client/module/ModuleManager.RINGS:Ldev/visual/client/module/Module;
+       3: astore_2
+       4: aload_1
+       5: invokevirtual #275                // Method net/minecraft/class_746.method_24828:()Z
+       8: ifne          12
+      11: return
+      12: aload_2
+      13: ldc_w         #467                // String Only Sprinting
+      16: invokevirtual #161                // Method dev/visual/client/module/Module.bool:(Ljava/lang/String;)Z
+      19: ifeq          30
+      22: aload_1
+      23: invokevirtual #470                // Method net/minecraft/class_746.method_5624:()Z
+      26: ifne          30
+      29: return
+      30: aload_1
+      31: invokevirtual #267                // Method net/minecraft/class_746.method_18798:()Lnet/minecraft/class_243;
+      34: invokevirtual #270                // Method net/minecraft/class_243.method_37267:()D
+      37: ldc2_w        #471                // double 0.05d
+      40: dcmpg
+      41: ifge          45
+      44: return
+      45: getstatic     #137                // Field tick:I
+      48: aload_1
+      49: invokevirtual #470                // Method net/minecraft/class_746.method_5624:()Z
+      52: ifeq          59
+      55: iconst_4
+      56: goto          61
+      59: bipush        7
+      61: irem
+      62: ifeq          66
+      65: return
+      66: aload_2
+      67: ldc_w         #322                // String Size
+      70: invokestatic  #324                // Method f:(Ldev/visual/client/module/Module;Ljava/lang/String;)F
+      73: fstore_3
+      74: bipush        14
+      76: istore        4
+      78: iconst_0
+      79: istore        5
+      81: iload         5
+      83: iload         4
+      85: if_icmpge     177
+      88: iload         5
+      90: i2d
+      91: ldc2_w        #373                // double 3.141592653589793d
+      94: dmul
+      95: ldc2_w        #371                // double 2.0d
+      98: dmul
+      99: iload         4
+     101: i2d
+     102: ddiv
+     103: dstore        6
+     105: aload_0
+     106: aload_2
+     107: invokestatic  #312                // Method style:(Ldev/visual/client/module/Module;)I
+     110: aload_1
+     111: invokevirtual #171                // Method net/minecraft/class_746.method_23317:()D
+     114: aload_1
+     115: invokevirtual #328                // Method net/minecraft/class_746.method_23318:()D
+     118: ldc2_w        #471                // double 0.05d
+     121: dadd
+     122: aload_1
+     123: invokevirtual #187                // Method net/minecraft/class_746.method_23321:()D
+     126: dload         6
+     128: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     131: ldc2_w        #473                // double 0.07d
+     134: dmul
+     135: fload_3
+     136: f2d
+     137: dmul
+     138: dconst_0
+     139: dload         6
+     141: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     144: ldc2_w        #473                // double 0.07d
+     147: dmul
+     148: fload_3
+     149: f2d
+     150: dmul
+     151: iload         5
+     153: i2f
+     154: iload         4
+     156: i2f
+     157: fdiv
+     158: fconst_2
+     159: fmul
+     160: invokestatic  #320                // Method col:(F)I
+     163: ldc_w         #325                // float 0.8f
+     166: bipush        10
+     168: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     171: iinc          5, 1
+     174: goto          81
+     177: return
+
+  private static void fireflies(net.minecraft.class_310, net.minecraft.class_746);
+    Code:
+       0: getstatic     #241                // Field dev/visual/client/module/ModuleManager.FLIES:Ldev/visual/client/module/Module;
+       3: astore_2
+       4: aload_2
+       5: ldc_w         #282                // String Density
+       8: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+      11: d2i
+      12: istore_3
+      13: iconst_0
+      14: istore        4
+      16: iload         4
+      18: iload_3
+      19: if_icmpge     160
+      22: aload_0
+      23: aload_2
+      24: invokestatic  #312                // Method style:(Ldev/visual/client/module/Module;)I
+      27: aload_1
+      28: invokevirtual #171                // Method net/minecraft/class_746.method_23317:()D
+      31: getstatic     #296                // Field R:Ljava/util/Random;
+      34: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+      37: ldc2_w        #309                // double 0.5d
+      40: dsub
+      41: ldc2_w        #476                // double 14.0d
+      44: dmul
+      45: dadd
+      46: aload_1
+      47: invokevirtual #328                // Method net/minecraft/class_746.method_23318:()D
+      50: ldc2_w        #309                // double 0.5d
+      53: dsub
+      54: getstatic     #296                // Field R:Ljava/util/Random;
+      57: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+      60: ldc2_w        #478                // double 4.5d
+      63: dmul
+      64: dadd
+      65: aload_1
+      66: invokevirtual #187                // Method net/minecraft/class_746.method_23321:()D
+      69: getstatic     #296                // Field R:Ljava/util/Random;
+      72: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+      75: ldc2_w        #309                // double 0.5d
+      78: dsub
+      79: ldc2_w        #476                // double 14.0d
+      82: dmul
+      83: dadd
+      84: getstatic     #296                // Field R:Ljava/util/Random;
+      87: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+      90: ldc2_w        #309                // double 0.5d
+      93: dsub
+      94: ldc2_w        #279                // double 0.01d
+      97: dmul
+      98: ldc2_w        #377                // double 0.004d
+     101: getstatic     #296                // Field R:Ljava/util/Random;
+     104: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     107: ldc2_w        #480                // double 0.006d
+     110: dmul
+     111: dadd
+     112: getstatic     #296                // Field R:Ljava/util/Random;
+     115: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     118: ldc2_w        #309                // double 0.5d
+     121: dsub
+     122: ldc2_w        #279                // double 0.01d
+     125: dmul
+     126: getstatic     #296                // Field R:Ljava/util/Random;
+     129: invokevirtual #318                // Method java/util/Random.nextFloat:()F
+     132: fconst_2
+     133: fmul
+     134: invokestatic  #320                // Method col:(F)I
+     137: ldc_w         #409                // float 0.7f
+     140: bipush        30
+     142: getstatic     #296                // Field R:Ljava/util/Random;
+     145: bipush        30
+     147: invokevirtual #438                // Method java/util/Random.nextInt:(I)I
+     150: iadd
+     151: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     154: iinc          4, 1
+     157: goto          16
+     160: return
+
+  private static void deaths(net.minecraft.class_310);
+    Code:
+       0: getstatic     #197                // Field dev/visual/client/module/ModuleManager.DEATH:Ldev/visual/client/module/Module;
+       3: astore_1
+       4: aload_1
+       5: ldc_w         #483                // String Range
+       8: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+      11: dstore_2
+      12: aload_0
+      13: getfield      #127                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      16: invokevirtual #489                // Method net/minecraft/class_638.method_18112:()Ljava/lang/Iterable;
+      19: invokeinterface #495,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      24: astore        4
+      26: aload         4
+      28: invokeinterface #500,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      33: ifeq          143
+      36: aload         4
+      38: invokeinterface #504,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      43: checkcast     #506                // class net/minecraft/class_1297
+      46: astore        5
+      48: aload         5
+      50: instanceof    #508                // class net/minecraft/class_1309
+      53: ifeq          26
+      56: aload         5
+      58: checkcast     #508                // class net/minecraft/class_1309
+      61: astore        6
+      63: aload         6
+      65: getfield      #511                // Field net/minecraft/class_1309.field_6213:I
+      68: ifle          26
+      71: getstatic     #513                // Field DEAD:Ljava/util/Set;
+      74: aload         6
+      76: invokevirtual #517                // Method net/minecraft/class_1309.method_5628:()I
+      79: invokestatic  #523                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      82: invokeinterface #528,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      87: ifne          93
+      90: goto          26
+      93: aload_1
+      94: ldc_w         #530                // String Players Only
+      97: invokevirtual #161                // Method dev/visual/client/module/Module.bool:(Ljava/lang/String;)Z
+     100: ifeq          114
+     103: aload         5
+     105: instanceof    #532                // class net/minecraft/class_1657
+     108: ifne          114
+     111: goto          26
+     114: aload         5
+     116: aload_0
+     117: getfield      #131                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+     120: invokevirtual #536                // Method net/minecraft/class_1297.method_5858:(Lnet/minecraft/class_1297;)D
+     123: dload_2
+     124: dload_2
+     125: dmul
+     126: dcmpl
+     127: ifle          133
+     130: goto          26
+     133: aload_0
+     134: aload         6
+     136: aload_1
+     137: invokestatic  #540                // Method death:(Lnet/minecraft/class_310;Lnet/minecraft/class_1309;Ldev/visual/client/module/Module;)V
+     140: goto          26
+     143: getstatic     #513                // Field DEAD:Ljava/util/Set;
+     146: invokeinterface #542,  1          // InterfaceMethod java/util/Set.size:()I
+     151: sipush        256
+     154: if_icmple     165
+     157: getstatic     #513                // Field DEAD:Ljava/util/Set;
+     160: invokeinterface #545,  1          // InterfaceMethod java/util/Set.clear:()V
+     165: return
+
+  private static void death(net.minecraft.class_310, net.minecraft.class_1309, dev.visual.client.module.Module);
+    Code:
+       0: aload_1
+       1: invokevirtual #550                // Method net/minecraft/class_1309.method_23317:()D
+       4: dstore_3
+       5: aload_1
+       6: invokevirtual #551                // Method net/minecraft/class_1309.method_23321:()D
+       9: dstore        5
+      11: aload_1
+      12: invokevirtual #552                // Method net/minecraft/class_1309.method_23318:()D
+      15: dstore        7
+      17: dload         7
+      19: aload_1
+      20: invokevirtual #553                // Method net/minecraft/class_1309.method_17682:()F
+      23: f2d
+      24: ldc2_w        #309                // double 0.5d
+      27: dmul
+      28: dadd
+      29: dstore        9
+      31: aload_2
+      32: invokestatic  #312                // Method style:(Ldev/visual/client/module/Module;)I
+      35: istore        11
+      37: aload_2
+      38: ldc_w         #555                // String Effect
+      41: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+      44: d2i
+      45: istore        12
+      47: iload         12
+      49: ifne          157
+      52: iconst_0
+      53: istore        13
+      55: iload         13
+      57: bipush        56
+      59: if_icmpge     154
+      62: iload         13
+      64: i2d
+      65: ldc2_w        #556                // double 56.0d
+      68: ddiv
+      69: dstore        14
+      71: dload         14
+      73: ldc2_w        #373                // double 3.141592653589793d
+      76: dmul
+      77: ldc2_w        #558                // double 6.0d
+      80: dmul
+      81: dstore        16
+      83: ldc2_w        #421                // double 0.55d
+      86: dconst_1
+      87: dload         14
+      89: ldc2_w        #309                // double 0.5d
+      92: dmul
+      93: dsub
+      94: dmul
+      95: dstore        18
+      97: aload_0
+      98: iload         11
+     100: dload_3
+     101: dload         16
+     103: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     106: dload         18
+     108: dmul
+     109: dadd
+     110: dload         7
+     112: dload         14
+     114: ldc2_w        #560                // double 2.4d
+     117: dmul
+     118: dadd
+     119: dload         5
+     121: dload         16
+     123: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     126: dload         18
+     128: dmul
+     129: dadd
+     130: dconst_0
+     131: ldc2_w        #562                // double 0.04d
+     134: dconst_0
+     135: dload         14
+     137: d2f
+     138: fconst_2
+     139: fmul
+     140: invokestatic  #320                // Method col:(F)I
+     143: fconst_1
+     144: iconst_0
+     145: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     148: iinc          13, 1
+     151: goto          55
+     154: goto          378
+     157: iload         12
+     159: iconst_1
+     160: if_icmpne     295
+     163: iconst_0
+     164: istore        13
+     166: iload         13
+     168: bipush        80
+     170: if_icmpge     292
+     173: getstatic     #296                // Field R:Ljava/util/Random;
+     176: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     179: ldc2_w        #373                // double 3.141592653589793d
+     182: dmul
+     183: ldc2_w        #371                // double 2.0d
+     186: dmul
+     187: dstore        14
+     189: ldc2_w        #371                // double 2.0d
+     192: getstatic     #296                // Field R:Ljava/util/Random;
+     195: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     198: dmul
+     199: dconst_1
+     200: dsub
+     201: invokestatic  #566                // Method java/lang/Math.acos:(D)D
+     204: dstore        16
+     206: ldc2_w        #423                // double 0.12d
+     209: getstatic     #296                // Field R:Ljava/util/Random;
+     212: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     215: ldc2_w        #446                // double 0.18d
+     218: dmul
+     219: dadd
+     220: dstore        18
+     222: aload_0
+     223: iload         11
+     225: dload_3
+     226: dload         9
+     228: dload         5
+     230: dload         16
+     232: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     235: dload         14
+     237: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     240: dmul
+     241: dload         18
+     243: dmul
+     244: dload         16
+     246: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     249: dload         18
+     251: dmul
+     252: ldc2_w        #471                // double 0.05d
+     255: dadd
+     256: dload         16
+     258: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     261: dload         14
+     263: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     266: dmul
+     267: dload         18
+     269: dmul
+     270: getstatic     #296                // Field R:Ljava/util/Random;
+     273: invokevirtual #318                // Method java/util/Random.nextFloat:()F
+     276: fconst_2
+     277: fmul
+     278: invokestatic  #320                // Method col:(F)I
+     281: fconst_1
+     282: iconst_0
+     283: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     286: iinc          13, 1
+     289: goto          166
+     292: goto          378
+     295: iconst_0
+     296: istore        13
+     298: iload         13
+     300: bipush        48
+     302: if_icmpge     378
+     305: iload         13
+     307: i2d
+     308: ldc2_w        #373                // double 3.141592653589793d
+     311: dmul
+     312: ldc2_w        #371                // double 2.0d
+     315: dmul
+     316: ldc2_w        #567                // double 48.0d
+     319: ddiv
+     320: dstore        14
+     322: aload_0
+     323: iload         11
+     325: dload_3
+     326: dload         7
+     328: ldc2_w        #329                // double 0.1d
+     331: dadd
+     332: dload         5
+     334: dload         14
+     336: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     339: ldc2_w        #446                // double 0.18d
+     342: dmul
+     343: ldc2_w        #569                // double 0.02d
+     346: dload         14
+     348: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     351: ldc2_w        #446                // double 0.18d
+     354: dmul
+     355: iload         13
+     357: i2f
+     358: ldc_w         #571                // float 48.0f
+     361: fdiv
+     362: fconst_2
+     363: fmul
+     364: invokestatic  #320                // Method col:(F)I
+     367: fconst_1
+     368: iconst_0
+     369: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     372: iinc          13, 1
+     375: goto          298
+     378: return
+
+  public static void hit(net.minecraft.class_1297);
+    Code:
+       0: getstatic     #585                // Field dev/visual/client/module/ModuleManager.HIT:Ldev/visual/client/module/Module;
+       3: astore_1
+       4: aload_1
+       5: ifnull        15
+       8: aload_1
+       9: getfield      #201                // Field dev/visual/client/module/Module.enabled:Z
+      12: ifne          16
+      15: return
+      16: invokestatic  #589                // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      19: astore_2
+      20: aload_2
+      21: getfield      #127                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      24: ifnonnull     28
+      27: return
+      28: aload_1
+      29: ldc_w         #591                // String Amount
+      32: invokevirtual #37                 // Method dev/visual/client/module/Module.num:(Ljava/lang/String;)D
+      35: d2i
+      36: istore_3
+      37: aload_0
+      38: invokevirtual #592                // Method net/minecraft/class_1297.method_23318:()D
+      41: aload_0
+      42: invokevirtual #593                // Method net/minecraft/class_1297.method_17682:()F
+      45: f2d
+      46: ldc2_w        #407                // double 0.6d
+      49: dmul
+      50: dadd
+      51: dstore        4
+      53: iconst_0
+      54: istore        6
+      56: iload         6
+      58: iload_3
+      59: if_icmpge     186
+      62: getstatic     #296                // Field R:Ljava/util/Random;
+      65: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+      68: ldc2_w        #373                // double 3.141592653589793d
+      71: dmul
+      72: ldc2_w        #371                // double 2.0d
+      75: dmul
+      76: dstore        7
+      78: ldc2_w        #371                // double 2.0d
+      81: getstatic     #296                // Field R:Ljava/util/Random;
+      84: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+      87: dmul
+      88: dconst_1
+      89: dsub
+      90: invokestatic  #566                // Method java/lang/Math.acos:(D)D
+      93: dstore        9
+      95: ldc2_w        #329                // double 0.1d
+      98: getstatic     #296                // Field R:Ljava/util/Random;
+     101: invokevirtual #306                // Method java/util/Random.nextDouble:()D
+     104: ldc2_w        #594                // double 0.2d
+     107: dmul
+     108: dadd
+     109: dstore        11
+     111: aload_2
+     112: aload_1
+     113: invokestatic  #312                // Method style:(Ldev/visual/client/module/Module;)I
+     116: aload_0
+     117: invokevirtual #596                // Method net/minecraft/class_1297.method_23317:()D
+     120: dload         4
+     122: aload_0
+     123: invokevirtual #597                // Method net/minecraft/class_1297.method_23321:()D
+     126: dload         9
+     128: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     131: dload         7
+     133: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     136: dmul
+     137: dload         11
+     139: dmul
+     140: dload         9
+     142: invokestatic  #350                // Method java/lang/Math.cos:(D)D
+     145: dload         11
+     147: dmul
+     148: dload         9
+     150: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     153: dload         7
+     155: invokestatic  #353                // Method java/lang/Math.sin:(D)D
+     158: dmul
+     159: dload         11
+     161: dmul
+     162: getstatic     #296                // Field R:Ljava/util/Random;
+     165: invokevirtual #318                // Method java/util/Random.nextFloat:()F
+     168: fconst_2
+     169: fmul
+     170: invokestatic  #320                // Method col:(F)I
+     173: ldc_w         #598                // float 0.9f
+     176: iconst_0
+     177: invokestatic  #194                // Method spawn:(Lnet/minecraft/class_310;IDDDDDDIFI)V
+     180: iinc          6, 1
+     183: goto          56
+     186: return
+
+  static {};
+    Code:
+       0: iconst_5
+       1: anewarray     #601                // class java/lang/String
+       4: dup
+       5: iconst_0
+       6: ldc_w         #603                // String Dust (Theme)
+       9: aastore
+      10: dup
+      11: iconst_1
+      12: ldc_w         #605                // String End Rod
+      15: aastore
+      16: dup
+      17: iconst_2
+      18: ldc_w         #607                // String Flame
+      21: aastore
+      22: dup
+      23: iconst_3
+      24: ldc_w         #609                // String Soul Fire
+      27: aastore
+      28: dup
+      29: iconst_4
+      30: ldc_w         #611                // String Hearts
+      33: aastore
+      34: putstatic     #613                // Field STYLES:[Ljava/lang/String;
+      37: new           #298                // class java/util/Random
+      40: dup
+      41: invokespecial #614                // Method java/util/Random."<init>":()V
+      44: putstatic     #296                // Field R:Ljava/util/Random;
+      47: new           #616                // class java/util/HashSet
+      50: dup
+      51: invokespecial #617                // Method java/util/HashSet."<init>":()V
+      54: putstatic     #513                // Field DEAD:Ljava/util/Set;
+      57: bipush        16
+      59: anewarray     #443                // class "[D"
+      62: dup
+      63: iconst_0
+      64: iconst_2
+      65: newarray       double
+      67: dup
+      68: iconst_0
+      69: ldc2_w        #329                // double 0.1d
+      72: dastore
+      73: dup
+      74: iconst_1
+      75: ldc2_w        #329                // double 0.1d
+      78: dastore
+      79: aastore
+      80: dup
+      81: iconst_1
+      82: iconst_2
+      83: newarray       double
+      85: dup
+      86: iconst_0
+      87: ldc2_w        #618                // double 0.4d
+      90: dastore
+      91: dup
+      92: iconst_1
+      93: ldc2_w        #618                // double 0.4d
+      96: dastore
+      97: aastore
+      98: dup
+      99: iconst_2
+     100: iconst_2
+     101: newarray       double
+     103: dup
+     104: iconst_0
+     105: ldc2_w        #313                // double 0.8d
+     108: dastore
+     109: dup
+     110: iconst_1
+     111: ldc2_w        #620                // double 0.65d
+     114: dastore
+     115: aastore
+     116: dup
+     117: iconst_3
+     118: iconst_2
+     119: newarray       double
+     121: dup
+     122: iconst_0
+     123: ldc2_w        #622                // double 1.2d
+     126: dastore
+     127: dup
+     128: iconst_1
+     129: ldc2_w        #427                // double 0.75d
+     132: dastore
+     133: aastore
+     134: dup
+     135: iconst_4
+     136: iconst_2
+     137: newarray       double
+     139: dup
+     140: iconst_0
+     141: ldc2_w        #624                // double 1.6d
+     144: dastore
+     145: dup
+     146: iconst_1
+     147: ldc2_w        #626                // double 0.7d
+     150: dastore
+     151: aastore
+     152: dup
+     153: iconst_5
+     154: iconst_2
+     155: newarray       double
+     157: dup
+     158: iconst_0
+     159: ldc2_w        #628                // double 1.9d
+     162: dastore
+     163: dup
+     164: iconst_1
+     165: ldc2_w        #309                // double 0.5d
+     168: dastore
+     169: aastore
+     170: dup
+     171: bipush        6
+     173: iconst_2
+     174: newarray       double
+     176: dup
+     177: iconst_0
+     178: ldc2_w        #630                // double 1.7d
+     181: dastore
+     182: dup
+     183: iconst_1
+     184: ldc2_w        #594                // double 0.2d
+     187: dastore
+     188: aastore
+     189: dup
+     190: bipush        7
+     192: iconst_2
+     193: newarray       double
+     195: dup
+     196: iconst_0
+     197: ldc2_w        #632                // double 1.4d
+     200: dastore
+     201: dup
+     202: iconst_1
+     203: ldc2_w        #440                // double 0.25d
+     206: dastore
+     207: aastore
+     208: dup
+     209: bipush        8
+     211: iconst_2
+     212: newarray       double
+     214: dup
+     215: iconst_0
+     216: ldc2_w        #634                // double 1.45d
+     219: dastore
+     220: dup
+     221: iconst_1
+     222: ldc2_w        #636                // double -0.1d
+     225: dastore
+     226: aastore
+     227: dup
+     228: bipush        9
+     230: iconst_2
+     231: newarray       double
+     233: dup
+     234: iconst_0
+     235: ldc2_w        #429                // double 1.1d
+     238: dastore
+     239: dup
+     240: iconst_1
+     241: dconst_0
+     242: dastore
+     243: aastore
+     244: dup
+     245: bipush        10
+     247: iconst_2
+     248: newarray       double
+     250: dup
+     251: iconst_0
+     252: ldc2_w        #429                // double 1.1d
+     255: dastore
+     256: dup
+     257: iconst_1
+     258: ldc2_w        #638                // double -0.35d
+     261: dastore
+     262: aastore
+     263: dup
+     264: bipush        11
+     266: iconst_2
+     267: newarray       double
+     269: dup
+     270: iconst_0
+     271: ldc2_w        #427                // double 0.75d
+     274: dastore
+     275: dup
+     276: iconst_1
+     277: ldc2_w        #640                // double -0.2d
+     280: dastore
+     281: aastore
+     282: dup
+     283: bipush        12
+     285: iconst_2
+     286: newarray       double
+     288: dup
+     289: iconst_0
+     290: ldc2_w        #626                // double 0.7d
+     293: dastore
+     294: dup
+     295: iconst_1
+     296: ldc2_w        #642                // double -0.6d
+     299: dastore
+     300: aastore
+     301: dup
+     302: bipush        13
+     304: iconst_2
+     305: newarray       double
+     307: dup
+     308: iconst_0
+     309: ldc2_w        #618                // double 0.4d
+     312: dastore
+     313: dup
+     314: iconst_1
+     315: ldc2_w        #644                // double -0.4d
+     318: dastore
+     319: aastore
+     320: dup
+     321: bipush        14
+     323: iconst_2
+     324: newarray       double
+     326: dup
+     327: iconst_0
+     328: ldc2_w        #594                // double 0.2d
+     331: dastore
+     332: dup
+     333: iconst_1
+     334: ldc2_w        #646                // double -0.7d
+     337: dastore
+     338: aastore
+     339: dup
+     340: bipush        15
+     342: iconst_2
+     343: newarray       double
+     345: dup
+     346: iconst_0
+     347: ldc2_w        #329                // double 0.1d
+     350: dastore
+     351: dup
+     352: iconst_1
+     353: ldc2_w        #648                // double -0.3d
+     356: dastore
+     357: aastore
+     358: putstatic     #434                // Field WING:[[D
+     361: return
+}

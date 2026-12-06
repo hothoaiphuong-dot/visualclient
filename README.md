@@ -1,17 +1,26 @@
-# Visual Client (Fabric 1.21.11)
+# Visual Client 1.5.0 — recovery/inspection kit
 
-HUD + ClickGUI (Right Shift). Chi co tinh nang hien thi, khong co cheat.
+## Important: this is NOT a fixed 1.6.0 client
 
-## Build
-1. Cai JDK 21.
-2. Vao https://fabricmc.net/develop , chon Minecraft 1.21.11 va cap nhat
-   `yarn_mappings`, `loader_version`, `fabric_version` trong gradle.properties.
-3. Trong thu muc nay chay:  `gradle wrapper`  (can Gradle 9.x)  roi  `./gradlew build`
-   (Windows: `gradlew.bat build`)
-4. File mod nam o `build/libs/visualclient-1.0.0.jar` -> bo vao thu muc `mods`.
+The supplied JAR contains compiled `.class` files and Fabric metadata, but no Java source files, Gradle project, or Gradle wrapper. This kit preserves the original JAR and includes bytecode listings to help recover/rebuild the project.
 
-## Dung
-- Right Shift: mo/dong ClickGUI
-- Chuot trai: bat/tat module, keo slider
-- Chuot phai: mo cai dat cua module
-- Config tu luu o `config/visualclient.properties`
+I have **not** changed Wing/Halo positioning, animation, click-GUI keybinds, or FPS settings. Repackaging the original classes as a new JAR would not implement those fixes.
+
+## What was verified from the JAR
+
+- Fabric mod id: `visualclient`
+- Version: `1.5.0`
+- Minecraft dependency: `~1.21.11`
+- Java dependency: `>=21`
+- Fabric Loader dependency: `>=0.18.4`
+- Existing entrypoint: `dev.visual.client.VisualClient`
+- Existing mixin config: `visualclient.mixins.json`
+- Existing relevant classes include `Fx`, `FxRender`, `Models`, `Config`, and `ClickGuiScreen`.
+
+## GitHub
+
+You can upload this ZIP to a private GitHub repository for safekeeping and inspection. It is not yet a source project that GitHub Actions can compile into a modified client. To build a genuinely modified JAR, the Java source project (or a recoverable decompilation plus the matching Minecraft/Fabric build setup) is still required.
+
+## Next required input
+
+Best option: provide the original project ZIP containing `src/`, `build.gradle` or `build.gradle.kts`, `gradle.properties`, and `settings.gradle` (if present). If source is unavailable, say so and the next step is source recovery/decompilation; recovered output must be checked and rebuilt against the exact Minecraft/Fabric versions before testing in-game.

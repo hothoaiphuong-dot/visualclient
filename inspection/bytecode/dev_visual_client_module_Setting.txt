@@ -1,0 +1,159 @@
+Compiled from "Setting.java"
+public class dev.visual.client.module.Setting {
+  public final java.lang.String name;
+
+  public final dev.visual.client.module.Setting$Type type;
+
+  public boolean on;
+
+  public double value;
+
+  public double min;
+
+  public double max;
+
+  public double step;
+
+  public java.lang.String[] options;
+
+  public float anim;
+
+  private dev.visual.client.module.Setting(java.lang.String, dev.visual.client.module.Setting$Type);
+    Code:
+       0: aload_0
+       1: invokespecial #28                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #30                 // Field name:Ljava/lang/String;
+       9: aload_0
+      10: aload_2
+      11: putfield      #32                 // Field type:Ldev/visual/client/module/Setting$Type;
+      14: return
+
+  public static dev.visual.client.module.Setting bool(java.lang.String, boolean);
+    Code:
+       0: new           #2                  // class dev/visual/client/module/Setting
+       3: dup
+       4: aload_0
+       5: getstatic     #40                 // Field dev/visual/client/module/Setting$Type.BOOL:Ldev/visual/client/module/Setting$Type;
+       8: invokespecial #42                 // Method "<init>":(Ljava/lang/String;Ldev/visual/client/module/Setting$Type;)V
+      11: astore_2
+      12: aload_2
+      13: iload_1
+      14: putfield      #44                 // Field on:Z
+      17: aload_2
+      18: iload_1
+      19: ifeq          26
+      22: fconst_1
+      23: goto          27
+      26: fconst_0
+      27: putfield      #48                 // Field anim:F
+      30: aload_2
+      31: areturn
+
+  public static dev.visual.client.module.Setting slider(java.lang.String, double, double, double, double);
+    Code:
+       0: new           #2                  // class dev/visual/client/module/Setting
+       3: dup
+       4: aload_0
+       5: getstatic     #54                 // Field dev/visual/client/module/Setting$Type.SLIDER:Ldev/visual/client/module/Setting$Type;
+       8: invokespecial #42                 // Method "<init>":(Ljava/lang/String;Ldev/visual/client/module/Setting$Type;)V
+      11: astore        9
+      13: aload         9
+      15: dload_3
+      16: putfield      #56                 // Field min:D
+      19: aload         9
+      21: dload         5
+      23: putfield      #58                 // Field max:D
+      26: aload         9
+      28: dload         7
+      30: putfield      #60                 // Field step:D
+      33: aload         9
+      35: dload_1
+      36: invokevirtual #64                 // Method set:(D)V
+      39: aload         9
+      41: areturn
+
+  public static dev.visual.client.module.Setting mode(java.lang.String, int, java.lang.String...);
+    Code:
+       0: new           #2                  // class dev/visual/client/module/Setting
+       3: dup
+       4: aload_0
+       5: getstatic     #69                 // Field dev/visual/client/module/Setting$Type.MODE:Ldev/visual/client/module/Setting$Type;
+       8: invokespecial #42                 // Method "<init>":(Ljava/lang/String;Ldev/visual/client/module/Setting$Type;)V
+      11: astore_3
+      12: aload_3
+      13: aload_2
+      14: putfield      #71                 // Field options:[Ljava/lang/String;
+      17: aload_3
+      18: dconst_0
+      19: putfield      #56                 // Field min:D
+      22: aload_3
+      23: aload_2
+      24: arraylength
+      25: iconst_1
+      26: isub
+      27: i2d
+      28: putfield      #58                 // Field max:D
+      31: aload_3
+      32: dconst_1
+      33: putfield      #60                 // Field step:D
+      36: aload_3
+      37: iload_1
+      38: i2d
+      39: invokevirtual #64                 // Method set:(D)V
+      42: aload_3
+      43: areturn
+
+  public java.lang.String modeName();
+    Code:
+       0: aload_0
+       1: getfield      #71                 // Field options:[Ljava/lang/String;
+       4: aload_0
+       5: getfield      #76                 // Field value:D
+       8: d2i
+       9: aaload
+      10: areturn
+
+  public void set(double);
+    Code:
+       0: aload_0
+       1: getfield      #56                 // Field min:D
+       4: aload_0
+       5: getfield      #58                 // Field max:D
+       8: dload_1
+       9: invokestatic  #82                 // Method java/lang/Math.min:(DD)D
+      12: invokestatic  #84                 // Method java/lang/Math.max:(DD)D
+      15: dstore_1
+      16: aload_0
+      17: getfield      #60                 // Field step:D
+      20: dconst_0
+      21: dcmpl
+      22: ifle          51
+      25: dload_1
+      26: aload_0
+      27: getfield      #56                 // Field min:D
+      30: dsub
+      31: aload_0
+      32: getfield      #60                 // Field step:D
+      35: ddiv
+      36: invokestatic  #88                 // Method java/lang/Math.round:(D)J
+      39: l2d
+      40: aload_0
+      41: getfield      #60                 // Field step:D
+      44: dmul
+      45: aload_0
+      46: getfield      #56                 // Field min:D
+      49: dadd
+      50: dstore_1
+      51: aload_0
+      52: aload_0
+      53: getfield      #56                 // Field min:D
+      56: aload_0
+      57: getfield      #58                 // Field max:D
+      60: dload_1
+      61: invokestatic  #82                 // Method java/lang/Math.min:(DD)D
+      64: invokestatic  #84                 // Method java/lang/Math.max:(DD)D
+      67: putfield      #76                 // Field value:D
+      70: return
+}

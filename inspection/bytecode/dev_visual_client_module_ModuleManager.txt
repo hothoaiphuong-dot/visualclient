@@ -1,0 +1,713 @@
+Compiled from "ModuleManager.java"
+public final class dev.visual.client.module.ModuleManager {
+  private static final java.util.List<dev.visual.client.module.Module> ALL;
+
+  public static dev.visual.client.module.Module WATERMARK;
+
+  public static dev.visual.client.module.Module INFO;
+
+  public static dev.visual.client.module.Module COORDS;
+
+  public static dev.visual.client.module.Module KEYS;
+
+  public static dev.visual.client.module.Module ARMOR;
+
+  public static dev.visual.client.module.Module LIST;
+
+  public static dev.visual.client.module.Module THEME;
+
+  public static dev.visual.client.module.Module LAYOUT;
+
+  public static dev.visual.client.module.Module TRAIL;
+
+  public static dev.visual.client.module.Module AURA;
+
+  public static dev.visual.client.module.Module HALO;
+
+  public static dev.visual.client.module.Module WINGS;
+
+  public static dev.visual.client.module.Module DEATH;
+
+  public static dev.visual.client.module.Module HIT;
+
+  public static dev.visual.client.module.Module RINGS;
+
+  public static dev.visual.client.module.Module FLIES;
+
+  public static dev.visual.client.module.Module SKY;
+
+  public static dev.visual.client.module.Module SWING;
+
+  private dev.visual.client.module.ModuleManager();
+    Code:
+       0: aload_0
+       1: invokespecial #31                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static java.util.List<dev.visual.client.module.Module> all();
+    Code:
+       0: getstatic     #38                 // Field ALL:Ljava/util/List;
+       3: areturn
+
+  public static void init();
+    Code:
+       0: new           #41                 // class dev/visual/client/module/Module
+       3: dup
+       4: ldc           #43                 // String Watermark
+       6: ldc           #45                 // String Logo client goc tren trai
+       8: getstatic     #51                 // Field dev/visual/client/module/Category.HUD:Ldev/visual/client/module/Category;
+      11: iconst_1
+      12: iconst_1
+      13: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+      16: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+      19: putstatic     #60                 // Field WATERMARK:Ldev/visual/client/module/Module;
+      22: new           #41                 // class dev/visual/client/module/Module
+      25: dup
+      26: ldc           #62                 // String Info
+      28: ldc           #64                 // String FPS, Ping, CPS
+      30: getstatic     #51                 // Field dev/visual/client/module/Category.HUD:Ldev/visual/client/module/Category;
+      33: iconst_1
+      34: iconst_1
+      35: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+      38: ldc           #66                 // String Show FPS
+      40: iconst_1
+      41: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+      44: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+      47: ldc           #78                 // String Show Ping
+      49: iconst_1
+      50: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+      53: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+      56: ldc           #80                 // String Show CPS
+      58: iconst_1
+      59: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+      62: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+      65: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+      68: putstatic     #82                 // Field INFO:Ldev/visual/client/module/Module;
+      71: new           #41                 // class dev/visual/client/module/Module
+      74: dup
+      75: ldc           #84                 // String Coordinates
+      77: ldc           #86                 // String Toa do va huong nhin
+      79: getstatic     #51                 // Field dev/visual/client/module/Category.HUD:Ldev/visual/client/module/Category;
+      82: iconst_1
+      83: iconst_1
+      84: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+      87: ldc           #88                 // String Show Direction
+      89: iconst_1
+      90: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+      93: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+      96: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+      99: putstatic     #90                 // Field COORDS:Ldev/visual/client/module/Module;
+     102: new           #41                 // class dev/visual/client/module/Module
+     105: dup
+     106: ldc           #92                 // String Keystrokes
+     108: ldc           #94                 // String Hien thi phim WASD, chuot, space
+     110: getstatic     #51                 // Field dev/visual/client/module/Category.HUD:Ldev/visual/client/module/Category;
+     113: iconst_1
+     114: iconst_1
+     115: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     118: ldc           #96                 // String Show Mouse
+     120: iconst_1
+     121: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     124: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     127: ldc           #98                 // String Show Space
+     129: iconst_1
+     130: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     133: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     136: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     139: putstatic     #100                // Field KEYS:Ldev/visual/client/module/Module;
+     142: new           #41                 // class dev/visual/client/module/Module
+     145: dup
+     146: ldc           #102                // String Armor HUD
+     148: ldc           #104                // String Giap va vat pham dang cam
+     150: getstatic     #51                 // Field dev/visual/client/module/Category.HUD:Ldev/visual/client/module/Category;
+     153: iconst_1
+     154: iconst_1
+     155: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     158: ldc           #106                // String Show Durability
+     160: iconst_1
+     161: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     164: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     167: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     170: putstatic     #108                // Field ARMOR:Ldev/visual/client/module/Module;
+     173: new           #41                 // class dev/visual/client/module/Module
+     176: dup
+     177: ldc           #110                // String Module List
+     179: ldc           #112                // String Danh sach module dang bat
+     181: getstatic     #51                 // Field dev/visual/client/module/Category.HUD:Ldev/visual/client/module/Category;
+     184: iconst_1
+     185: iconst_1
+     186: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     189: ldc           #114                // String Background
+     191: iconst_1
+     192: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     195: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     198: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     201: putstatic     #116                // Field LIST:Ldev/visual/client/module/Module;
+     204: getstatic     #122                // Field dev/visual/client/fx/Fx.STYLES:[Ljava/lang/String;
+     207: astore_0
+     208: new           #41                 // class dev/visual/client/module/Module
+     211: dup
+     212: ldc           #124                // String Player Trail
+     214: ldc           #126                // String Vet hieu ung phia sau khi di chuyen
+     216: getstatic     #129                // Field dev/visual/client/module/Category.VISUAL:Ldev/visual/client/module/Category;
+     219: iconst_1
+     220: iconst_0
+     221: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     224: ldc           #131                // String Style
+     226: iconst_0
+     227: aload_0
+     228: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+     231: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     234: ldc           #137                // String Density
+     236: ldc2_w        #138                // double 3.0d
+     239: dconst_1
+     240: ldc2_w        #140                // double 10.0d
+     243: dconst_1
+     244: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     247: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     250: ldc           #147                // String Size
+     252: dconst_1
+     253: ldc2_w        #148                // double 0.5d
+     256: ldc2_w        #150                // double 2.0d
+     259: ldc2_w        #152                // double 0.1d
+     262: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     265: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     268: ldc           #155                // String First Person
+     270: iconst_1
+     271: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     274: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     277: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     280: putstatic     #157                // Field TRAIL:Ldev/visual/client/module/Module;
+     283: new           #41                 // class dev/visual/client/module/Module
+     286: dup
+     287: ldc           #159                // String Hand Aura
+     289: ldc           #161                // String Vong sang xoay quanh tay cam
+     291: getstatic     #129                // Field dev/visual/client/module/Category.VISUAL:Ldev/visual/client/module/Category;
+     294: iconst_1
+     295: iconst_0
+     296: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     299: ldc           #131                // String Style
+     301: iconst_0
+     302: aload_0
+     303: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+     306: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     309: ldc           #137                // String Density
+     311: ldc2_w        #162                // double 4.0d
+     314: dconst_1
+     315: ldc2_w        #164                // double 12.0d
+     318: dconst_1
+     319: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     322: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     325: ldc           #147                // String Size
+     327: dconst_1
+     328: ldc2_w        #148                // double 0.5d
+     331: ldc2_w        #150                // double 2.0d
+     334: ldc2_w        #152                // double 0.1d
+     337: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     340: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     343: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     346: putstatic     #167                // Field AURA:Ldev/visual/client/module/Module;
+     349: new           #41                 // class dev/visual/client/module/Module
+     352: dup
+     353: ldc           #169                // String Halo
+     355: ldc           #171                // String Vong sang tren dau
+     357: getstatic     #129                // Field dev/visual/client/module/Category.VISUAL:Ldev/visual/client/module/Category;
+     360: iconst_1
+     361: iconst_0
+     362: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     365: ldc           #131                // String Style
+     367: iconst_0
+     368: aload_0
+     369: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+     372: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     375: ldc           #173                // String Points
+     377: ldc2_w        #174                // double 14.0d
+     380: ldc2_w        #176                // double 6.0d
+     383: ldc2_w        #178                // double 32.0d
+     386: dconst_1
+     387: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     390: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     393: ldc           #181                // String Radius
+     395: ldc2_w        #182                // double 0.35d
+     398: ldc2_w        #184                // double 0.2d
+     401: ldc2_w        #186                // double 0.7d
+     404: ldc2_w        #188                // double 0.05d
+     407: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     410: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     413: ldc           #191                // String Height
+     415: ldc2_w        #192                // double 0.3d
+     418: ldc2_w        #152                // double 0.1d
+     421: ldc2_w        #194                // double 0.8d
+     424: ldc2_w        #188                // double 0.05d
+     427: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     430: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     433: ldc           #147                // String Size
+     435: ldc2_w        #194                // double 0.8d
+     438: ldc2_w        #148                // double 0.5d
+     441: ldc2_w        #150                // double 2.0d
+     444: ldc2_w        #152                // double 0.1d
+     447: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     450: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     453: ldc           #155                // String First Person
+     455: iconst_1
+     456: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     459: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     462: ldc           #197                // String Model
+     464: iconst_1
+     465: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     468: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     471: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     474: putstatic     #199                // Field HALO:Ldev/visual/client/module/Module;
+     477: new           #41                 // class dev/visual/client/module/Module
+     480: dup
+     481: ldc           #201                // String Wings
+     483: ldc           #203                // String Canh anh sang phia sau lung
+     485: getstatic     #129                // Field dev/visual/client/module/Category.VISUAL:Ldev/visual/client/module/Category;
+     488: iconst_1
+     489: iconst_0
+     490: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     493: ldc           #131                // String Style
+     495: iconst_0
+     496: aload_0
+     497: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+     500: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     503: ldc           #137                // String Density
+     505: ldc2_w        #174                // double 14.0d
+     508: ldc2_w        #162                // double 4.0d
+     511: ldc2_w        #204                // double 40.0d
+     514: dconst_1
+     515: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     518: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     521: ldc           #147                // String Size
+     523: dconst_1
+     524: ldc2_w        #206                // double 0.6d
+     527: ldc2_w        #208                // double 1.8d
+     530: ldc2_w        #152                // double 0.1d
+     533: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     536: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     539: ldc           #211                // String Flap Speed
+     541: ldc2_w        #162                // double 4.0d
+     544: dconst_1
+     545: ldc2_w        #140                // double 10.0d
+     548: dconst_1
+     549: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     552: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     555: ldc           #155                // String First Person
+     557: iconst_1
+     558: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     561: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     564: ldc           #197                // String Model
+     566: iconst_1
+     567: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     570: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     573: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     576: putstatic     #213                // Field WINGS:Ldev/visual/client/module/Module;
+     579: new           #41                 // class dev/visual/client/module/Module
+     582: dup
+     583: ldc           #215                // String Death Animation
+     585: ldc           #217                // String Hieu ung khi nguoi/quai chet
+     587: getstatic     #129                // Field dev/visual/client/module/Category.VISUAL:Ldev/visual/client/module/Category;
+     590: iconst_1
+     591: iconst_0
+     592: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     595: ldc           #219                // String Effect
+     597: iconst_0
+     598: iconst_3
+     599: anewarray     #221                // class java/lang/String
+     602: dup
+     603: iconst_0
+     604: ldc           #223                // String Soul Rise
+     606: aastore
+     607: dup
+     608: iconst_1
+     609: ldc           #225                // String Burst
+     611: aastore
+     612: dup
+     613: iconst_2
+     614: ldc           #227                // String Ring Wave
+     616: aastore
+     617: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+     620: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     623: ldc           #131                // String Style
+     625: iconst_0
+     626: aload_0
+     627: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+     630: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     633: ldc           #229                // String Range
+     635: ldc2_w        #178                // double 32.0d
+     638: ldc2_w        #230                // double 8.0d
+     641: ldc2_w        #232                // double 48.0d
+     644: ldc2_w        #162                // double 4.0d
+     647: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     650: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     653: ldc           #235                // String Players Only
+     655: iconst_0
+     656: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     659: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     662: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     665: putstatic     #237                // Field DEATH:Ldev/visual/client/module/Module;
+     668: new           #41                 // class dev/visual/client/module/Module
+     671: dup
+     672: ldc           #239                // String Hit Sparks
+     674: ldc           #241                // String Tia sang khi danh trung
+     676: getstatic     #129                // Field dev/visual/client/module/Category.VISUAL:Ldev/visual/client/module/Category;
+     679: iconst_1
+     680: iconst_0
+     681: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     684: ldc           #131                // String Style
+     686: iconst_0
+     687: aload_0
+     688: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+     691: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     694: ldc           #243                // String Amount
+     696: ldc2_w        #174                // double 14.0d
+     699: ldc2_w        #162                // double 4.0d
+     702: ldc2_w        #204                // double 40.0d
+     705: dconst_1
+     706: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     709: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     712: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     715: putstatic     #245                // Field HIT:Ldev/visual/client/module/Module;
+     718: new           #41                 // class dev/visual/client/module/Module
+     721: dup
+     722: ldc           #247                // String Step Rings
+     724: ldc           #249                // String Vong song duoi chan khi chay
+     726: getstatic     #129                // Field dev/visual/client/module/Category.VISUAL:Ldev/visual/client/module/Category;
+     729: iconst_1
+     730: iconst_0
+     731: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     734: ldc           #131                // String Style
+     736: iconst_0
+     737: aload_0
+     738: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+     741: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     744: ldc           #147                // String Size
+     746: dconst_1
+     747: ldc2_w        #148                // double 0.5d
+     750: ldc2_w        #150                // double 2.0d
+     753: ldc2_w        #152                // double 0.1d
+     756: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     759: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     762: ldc           #251                // String Only Sprinting
+     764: iconst_0
+     765: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     768: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     771: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     774: putstatic     #253                // Field RINGS:Ldev/visual/client/module/Module;
+     777: new           #41                 // class dev/visual/client/module/Module
+     780: dup
+     781: ldc           #255                // String Fireflies
+     783: ldc_w         #257                // String Dom dom / hat sang bay quanh ban
+     786: getstatic     #129                // Field dev/visual/client/module/Category.VISUAL:Ldev/visual/client/module/Category;
+     789: iconst_1
+     790: iconst_0
+     791: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     794: ldc           #131                // String Style
+     796: iconst_0
+     797: aload_0
+     798: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+     801: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     804: ldc           #137                // String Density
+     806: ldc2_w        #150                // double 2.0d
+     809: dconst_1
+     810: ldc2_w        #230                // double 8.0d
+     813: dconst_1
+     814: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     817: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     820: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     823: putstatic     #259                // Field FLIES:Ldev/visual/client/module/Module;
+     826: new           #41                 // class dev/visual/client/module/Module
+     829: dup
+     830: ldc_w         #261                // String Swing Animation
+     833: ldc_w         #263                // String Lam cham animation vung tay (chi hinh anh)
+     836: getstatic     #129                // Field dev/visual/client/module/Category.VISUAL:Ldev/visual/client/module/Category;
+     839: iconst_1
+     840: iconst_0
+     841: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     844: ldc_w         #265                // String Slowdown
+     847: ldc2_w        #208                // double 1.8d
+     850: dconst_1
+     851: ldc2_w        #162                // double 4.0d
+     854: ldc2_w        #152                // double 0.1d
+     857: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     860: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     863: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     866: putstatic     #267                // Field SWING:Ldev/visual/client/module/Module;
+     869: new           #41                 // class dev/visual/client/module/Module
+     872: dup
+     873: ldc_w         #269                // String Sky Tint
+     876: ldc_w         #271                // String Phu mau bau troi + vien sang man hinh
+     879: getstatic     #129                // Field dev/visual/client/module/Category.VISUAL:Ldev/visual/client/module/Category;
+     882: iconst_1
+     883: iconst_0
+     884: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     887: ldc_w         #273                // String Mode
+     890: iconst_0
+     891: iconst_4
+     892: anewarray     #221                // class java/lang/String
+     895: dup
+     896: iconst_0
+     897: ldc_w         #275                // String Theme
+     900: aastore
+     901: dup
+     902: iconst_1
+     903: ldc_w         #277                // String Sunset
+     906: aastore
+     907: dup
+     908: iconst_2
+     909: ldc_w         #279                // String Night
+     912: aastore
+     913: dup
+     914: iconst_3
+     915: ldc_w         #281                // String Aurora
+     918: aastore
+     919: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+     922: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     925: ldc_w         #283                // String Strength
+     928: ldc2_w        #284                // double 20.0d
+     931: ldc2_w        #286                // double 5.0d
+     934: ldc2_w        #288                // double 60.0d
+     937: dconst_1
+     938: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+     941: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     944: ldc_w         #291                // String Sky Only
+     947: iconst_1
+     948: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     951: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     954: ldc_w         #293                // String Stars
+     957: iconst_1
+     958: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     961: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     964: ldc_w         #295                // String Vignette
+     967: iconst_1
+     968: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+     971: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+     974: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+     977: putstatic     #297                // Field SKY:Ldev/visual/client/module/Module;
+     980: new           #41                 // class dev/visual/client/module/Module
+     983: dup
+     984: ldc_w         #299                // String Appearance
+     987: ldc_w         #301                // String Theme, gradient, kieu panel
+     990: getstatic     #303                // Field dev/visual/client/module/Category.THEME:Ldev/visual/client/module/Category;
+     993: iconst_0
+     994: iconst_1
+     995: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+     998: ldc_w         #305                // String Preset
+    1001: iconst_1
+    1002: getstatic     #310                // Field dev/visual/client/render/Gfx.PRESETS:[Ljava/lang/String;
+    1005: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+    1008: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1011: ldc_w         #312                // String Hue
+    1014: ldc2_w        #313                // double 275.0d
+    1017: dconst_0
+    1018: ldc2_w        #315                // double 360.0d
+    1021: dconst_1
+    1022: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1025: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1028: ldc_w         #318                // String Hue 2
+    1031: ldc2_w        #319                // double 325.0d
+    1034: dconst_0
+    1035: ldc2_w        #315                // double 360.0d
+    1038: dconst_1
+    1039: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1042: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1045: ldc_w         #322                // String Saturation
+    1048: ldc2_w        #323                // double 62.0d
+    1051: ldc2_w        #284                // double 20.0d
+    1054: ldc2_w        #325                // double 100.0d
+    1057: dconst_1
+    1058: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1061: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1064: ldc_w         #328                // String Animated
+    1067: iconst_1
+    1068: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+    1071: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1074: ldc_w         #330                // String Anim Speed
+    1077: ldc2_w        #138                // double 3.0d
+    1080: dconst_1
+    1081: ldc2_w        #140                // double 10.0d
+    1084: dconst_1
+    1085: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1088: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1091: ldc_w         #332                // String Panel Style
+    1094: iconst_0
+    1095: iconst_3
+    1096: anewarray     #221                // class java/lang/String
+    1099: dup
+    1100: iconst_0
+    1101: ldc_w         #334                // String Glass
+    1104: aastore
+    1105: dup
+    1106: iconst_1
+    1107: ldc_w         #336                // String Solid
+    1110: aastore
+    1111: dup
+    1112: iconst_2
+    1113: ldc_w         #338                // String Outline
+    1116: aastore
+    1117: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+    1120: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1123: ldc_w         #340                // String Opacity
+    1126: ldc2_w        #341                // double 70.0d
+    1129: ldc2_w        #284                // double 20.0d
+    1132: ldc2_w        #325                // double 100.0d
+    1135: dconst_1
+    1136: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1139: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1142: ldc           #181                // String Radius
+    1144: ldc2_w        #162                // double 4.0d
+    1147: dconst_0
+    1148: ldc2_w        #230                // double 8.0d
+    1151: dconst_1
+    1152: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1155: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1158: ldc_w         #344                // String Glow
+    1161: iconst_1
+    1162: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+    1165: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1168: ldc_w         #346                // String Text Shadow
+    1171: iconst_1
+    1172: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+    1175: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1178: ldc_w         #348                // String Menu Key
+    1181: iconst_0
+    1182: bipush        6
+    1184: anewarray     #221                // class java/lang/String
+    1187: dup
+    1188: iconst_0
+    1189: ldc_w         #350                // String RShift + Insert
+    1192: aastore
+    1193: dup
+    1194: iconst_1
+    1195: ldc_w         #352                // String Right Shift
+    1198: aastore
+    1199: dup
+    1200: iconst_2
+    1201: ldc_w         #354                // String Right Ctrl
+    1204: aastore
+    1205: dup
+    1206: iconst_3
+    1207: ldc_w         #356                // String Right Alt
+    1210: aastore
+    1211: dup
+    1212: iconst_4
+    1213: ldc_w         #358                // String Insert
+    1216: aastore
+    1217: dup
+    1218: iconst_5
+    1219: ldc_w         #360                // String Home
+    1222: aastore
+    1223: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+    1226: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1229: ldc_w         #362                // String Effect Engine
+    1232: iconst_0
+    1233: iconst_2
+    1234: anewarray     #221                // class java/lang/String
+    1237: dup
+    1238: iconst_0
+    1239: ldc_w         #364                // String Overlay
+    1242: aastore
+    1243: dup
+    1244: iconst_1
+    1245: ldc_w         #366                // String World
+    1248: aastore
+    1249: invokestatic  #135                // Method dev/visual/client/module/Setting.mode:(Ljava/lang/String;I[Ljava/lang/String;)Ldev/visual/client/module/Setting;
+    1252: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1255: ldc_w         #368                // String Debug Info
+    1258: iconst_1
+    1259: invokestatic  #72                 // Method dev/visual/client/module/Setting.bool:(Ljava/lang/String;Z)Ldev/visual/client/module/Setting;
+    1262: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1265: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+    1268: putstatic     #370                // Field THEME:Ldev/visual/client/module/Module;
+    1271: getstatic     #370                // Field THEME:Ldev/visual/client/module/Module;
+    1274: iconst_1
+    1275: putfield      #374                // Field dev/visual/client/module/Module.expanded:Z
+    1278: new           #41                 // class dev/visual/client/module/Module
+    1281: dup
+    1282: ldc_w         #376                // String Layout
+    1285: ldc_w         #378                // String Dich vi tri cac thanh HUD (pixel)
+    1288: getstatic     #303                // Field dev/visual/client/module/Category.THEME:Ldev/visual/client/module/Category;
+    1291: iconst_0
+    1292: iconst_1
+    1293: invokespecial #54                 // Method dev/visual/client/module/Module."<init>":(Ljava/lang/String;Ljava/lang/String;Ldev/visual/client/module/Category;ZZ)V
+    1296: ldc_w         #380                // String Left X
+    1299: dconst_0
+    1300: ldc2_w        #381                // double -150.0d
+    1303: ldc2_w        #383                // double 150.0d
+    1306: dconst_1
+    1307: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1310: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1313: ldc_w         #386                // String Left Y
+    1316: dconst_0
+    1317: ldc2_w        #381                // double -150.0d
+    1320: ldc2_w        #383                // double 150.0d
+    1323: dconst_1
+    1324: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1327: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1330: ldc_w         #388                // String Armor X
+    1333: dconst_0
+    1334: ldc2_w        #381                // double -150.0d
+    1337: ldc2_w        #383                // double 150.0d
+    1340: dconst_1
+    1341: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1344: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1347: ldc_w         #390                // String Armor Y
+    1350: dconst_0
+    1351: ldc2_w        #381                // double -150.0d
+    1354: ldc2_w        #383                // double 150.0d
+    1357: dconst_1
+    1358: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1361: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1364: ldc_w         #392                // String Keys X
+    1367: dconst_0
+    1368: ldc2_w        #381                // double -150.0d
+    1371: ldc2_w        #383                // double 150.0d
+    1374: dconst_1
+    1375: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1378: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1381: ldc_w         #394                // String Keys Y
+    1384: dconst_0
+    1385: ldc2_w        #381                // double -150.0d
+    1388: ldc2_w        #383                // double 150.0d
+    1391: dconst_1
+    1392: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1395: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1398: ldc_w         #396                // String List X
+    1401: dconst_0
+    1402: ldc2_w        #381                // double -150.0d
+    1405: ldc2_w        #383                // double 150.0d
+    1408: dconst_1
+    1409: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1412: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1415: ldc_w         #398                // String List Y
+    1418: dconst_0
+    1419: ldc2_w        #381                // double -150.0d
+    1422: ldc2_w        #383                // double 150.0d
+    1425: dconst_1
+    1426: invokestatic  #145                // Method dev/visual/client/module/Setting.slider:(Ljava/lang/String;DDDD)Ldev/visual/client/module/Setting;
+    1429: invokevirtual #76                 // Method dev/visual/client/module/Module.add:(Ldev/visual/client/module/Setting;)Ldev/visual/client/module/Module;
+    1432: invokestatic  #58                 // Method reg:(Ldev/visual/client/module/Module;)Ldev/visual/client/module/Module;
+    1435: putstatic     #400                // Field LAYOUT:Ldev/visual/client/module/Module;
+    1438: getstatic     #400                // Field LAYOUT:Ldev/visual/client/module/Module;
+    1441: iconst_1
+    1442: putfield      #374                // Field dev/visual/client/module/Module.expanded:Z
+    1445: invokestatic  #405                // Method dev/visual/client/Config.load:()V
+    1448: return
+
+  private static dev.visual.client.module.Module reg(dev.visual.client.module.Module);
+    Code:
+       0: getstatic     #38                 // Field ALL:Ljava/util/List;
+       3: aload_0
+       4: invokeinterface #412,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       9: pop
+      10: aload_0
+      11: areturn
+
+  static {};
+    Code:
+       0: new           #415                // class java/util/ArrayList
+       3: dup
+       4: invokespecial #416                // Method java/util/ArrayList."<init>":()V
+       7: putstatic     #38                 // Field ALL:Ljava/util/List;
+      10: return
+}
