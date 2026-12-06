@@ -26,7 +26,13 @@ public final class Hud {
 
     private Hud() {}
 
+    private static boolean loggedHud, loggedSky;
+
     public static void render(DrawContext c, RenderTickCounter tick) {
+        if (!loggedHud) {
+            loggedHud = true;
+            dev.visual.client.VisualClient.LOGGER.info("[VisualClient] HUD element is rendering");
+        }
         MinecraftClient mc = MinecraftClient.getInstance();
         pollCps(mc);
         if (mc.player == null || mc.options.hudHidden) return;
@@ -45,9 +51,27 @@ public final class Hud {
 
     /** Phu mau bau troi (chi phan tren duong chan troi) + sao + vien sang. Ve duoi cac phan HUD khac. */
     public static void renderSky(DrawContext c, RenderTickCounter tick) {
-        Module m = ModuleManager.SKY;
+        if (!loggedSky) {
+            loggedSky = true;
+            dev.visual.client.VisualClient.LOGGER.info("[VisualClient] Sky/FX element is rendering");
+        }
         MinecraftClient mc = MinecraftClient.getInstance();
-        if (m == null || !m.enabled || mc.player == null) return;
+        if (mc.player == null) return;
+        Module sky = ModuleManager.SKY;
+        if (sky != null && sky.enabled) drawSky(c, sky, mc);
+        dev.visual.client.fx.FxRender.render(c, mc);
+        if (ModuleManager.THEME.bool("Debug Info")) {
+            String t = "FX " + (ModuleManager.THEME.num("Effect Engine") == 0 ? "Overlay" : "World")
+                    + " | ticks " + dev.visual.client.fx.Fx.ticks
+                    + " | spawned " + dev.visual.client.fx.FxRender.spawned
+                    + " | alive " + dev.visual.client.fx.FxRender.alive();
+            c.drawText(mc.textRenderer, t, c.getScaledWindowWidth() / 2 - mc.textRenderer.getWidth(t) / 2,
+                    c.getScaledWindowHeight() / 2 + 14,
+                    0xFFFFFFFF, true);
+        }
+    }
+
+    private static void drawSky(DrawContext c, Module m, MinecraftClient mc) {
         int sw = c.getScaledWindowWidth(), sh = c.getScaledWindowHeight();
         float s = (float) m.num("Strength") / 100f;
         double time = System.currentTimeMillis() / 1000.0;

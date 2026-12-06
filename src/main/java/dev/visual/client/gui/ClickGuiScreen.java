@@ -89,7 +89,7 @@ public class ClickGuiScreen extends Screen {
         int ex = Gfx.gradientText(c, tr, "VISUAL", x + 16, y + 15, 0, 0.14f, true, fade);
         c.drawText(tr, Text.literal(" CLIENT").formatted(net.minecraft.util.Formatting.BOLD), ex, y + 15,
                 a(0xFFFFFFFF), true);
-        String hint = "LMB: toggle  |  RMB: settings  |  RShift: close";
+        String hint = "LMB: toggle  |  RMB: settings  |  Menu key: close";
         c.drawText(tr, hint, x + W - 16 - tr.getWidth(hint), y + 16, a(GRAY), false);
         for (int i = 0; i < W - 24; i++) {
             c.fill(x + 12 + i, y + 36, x + 13 + i, y + 37, a(Gfx.accent(i / (float) W * 2.5f)));
@@ -115,7 +115,7 @@ public class ClickGuiScreen extends Screen {
             }
             c.drawText(tr, cats[i].label, bx + 14, by + 8, a(sel ? 0xFFFFFFFF : 0xFFB0B0C4), false);
         }
-        c.drawText(tr, "v1.3.0", x + 18, y + H - 22, a(0xFF5E5E72), false);
+        c.drawText(tr, "v1.5.0", x + 18, y + H - 22, a(0xFF5E5E72), false);
 
         // content
         int cx = x + SIDE + 12, cy = y + 46, cw = W - SIDE - 24, ch = H - 58;

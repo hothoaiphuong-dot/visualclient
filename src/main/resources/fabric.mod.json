@@ -4,16 +4,26 @@
   "version": "${version}",
   "name": "Visual Client",
   "description": "Client HUD + ClickGUI (Right Shift). Chi gom tinh nang hien thi, khong co cheat.",
-  "authors": ["you"],
+  "authors": [
+    "you"
+  ],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
-    "client": ["dev.visual.client.VisualClient"]
+    "client": [
+      "dev.visual.client.VisualClient"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.18.4",
     "fabric-api": "*",
     "minecraft": "~1.21.11",
     "java": ">=21"
-  }
+  },
+  "mixins": [
+    {
+      "config": "visualclient.mixins.json",
+      "environment": "client"
+    }
+  ]
 }

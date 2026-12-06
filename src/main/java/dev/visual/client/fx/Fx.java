@@ -32,7 +32,7 @@ public final class Fx {
     private static double phase;
 
     // Hinh dang 1 canh (x = ra ngoai, y = len/xuong)
-    private static final double[][] WING = {
+    static final double[][] WING = {
             {0.1, 0.1}, {0.4, 0.4}, {0.8, 0.65}, {1.2, 0.75}, {1.6, 0.7}, {1.9, 0.5},
             {1.7, 0.2}, {1.4, 0.25}, {1.45, -0.1}, {1.1, 0.0}, {1.1, -0.35}, {0.75, -0.2},
             {0.7, -0.6}, {0.4, -0.4}, {0.2, -0.7}, {0.1, -0.3}
@@ -53,8 +53,14 @@ public final class Fx {
         return Gfx.accent(off) & 0xFFFFFF;
     }
 
+    public static long ticks;
+
     private static void spawn(MinecraftClient mc, int style, double x, double y, double z,
                               double vx, double vy, double vz, int rgb, float scale, int life) {
+        if ((int) ModuleManager.THEME.num("Effect Engine") == 0) { // Overlay: tu ve len man hinh
+            FxRender.add(style, x, y, z, vx, vy, vz, rgb, scale, life);
+            return;
+        }
         ParticleEffect e = switch (style) {
             case 1 -> ParticleTypes.END_ROD;
             case 2 -> ParticleTypes.FLAME;
@@ -70,7 +76,15 @@ public final class Fx {
     public static void tick(MinecraftClient mc) {
         if (mc.world == null || mc.player == null || mc.isPaused()) return;
         tick++;
+        ticks++;
         phase += 0.35;
+        FxRender.lastTick = System.nanoTime();
+        FxRender.update();
+        if (ModuleManager.THEME.bool("Debug Info") && tick % 100 == 1 && mc.player != null) {
+            Vec3d lk = mc.player.getRotationVec(1f);
+            spawn(mc, 0, mc.player.getX() + lk.x * 3, mc.player.getEyeY() + lk.y * 3,
+                    mc.player.getZ() + lk.z * 3, 0, 0, 0, 0xFFE14A, 2.5f, 100);
+        }
         ClientPlayerEntity p = mc.player;
 
         if (ModuleManager.DEATH.enabled) deaths(mc);
@@ -144,6 +158,7 @@ public final class Fx {
     // ------------------------------------------------------------ halo
     private static void halo(MinecraftClient mc, ClientPlayerEntity p) {
         Module m = ModuleManager.HALO;
+        if (m.bool("Model")) return; // model 3D duoc ve rieng
         int n = (int) m.num("Points");
         boolean fp = firstPerson(mc) && m.bool("First Person");
         // goc nhin thu nhat: vong lon hon, nam phia tren tam nhin nen luon thay o mep tren man hinh
@@ -160,6 +175,7 @@ public final class Fx {
     // ------------------------------------------------------------ wings
     private static void wings(MinecraftClient mc, ClientPlayerEntity p) {
         Module m = ModuleManager.WINGS;
+        if (m.bool("Model")) return; // model 3D duoc ve rieng
         boolean fp = firstPerson(mc) && m.bool("First Person");
         int n = (int) m.num("Density");
         if (fp) n = Math.max(3, n / 2);
@@ -188,8 +204,8 @@ public final class Fx {
                 double out = px * size;
                 double wx, back;
                 if (fp) { // goc nhin thu nhat: canh nam o hai ben, hoi lech ra phia truoc de luon vao tam nhin
-                    wx = side * (0.45 + out * Math.cos(ang));
-                    back = -1.15 + out * Math.sin(ang);
+                    wx = side * (0.55 + out * Math.cos(ang));
+                    back = -1.4 + out * Math.sin(ang);
                 } else {
                     wx = side * (0.18 + out * Math.cos(ang));
                     back = 0.18 + out * Math.sin(ang);

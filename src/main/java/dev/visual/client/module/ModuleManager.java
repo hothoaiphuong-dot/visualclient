@@ -9,7 +9,7 @@ public final class ModuleManager {
     private static final List<Module> ALL = new ArrayList<>();
 
     public static Module WATERMARK, INFO, COORDS, KEYS, ARMOR, LIST, THEME, LAYOUT;
-    public static Module TRAIL, AURA, HALO, WINGS, DEATH, HIT, RINGS, FLIES, SKY;
+    public static Module TRAIL, AURA, HALO, WINGS, DEATH, HIT, RINGS, FLIES, SKY, SWING;
 
     private ModuleManager() {}
 
@@ -54,13 +54,15 @@ public final class ModuleManager {
                 .add(Setting.slider("Radius", 0.35, 0.2, 0.7, 0.05))
                 .add(Setting.slider("Height", 0.3, 0.1, 0.8, 0.05))
                 .add(Setting.slider("Size", 0.8, 0.5, 2, 0.1))
-                .add(Setting.bool("First Person", true)));
+                .add(Setting.bool("First Person", true))
+                .add(Setting.bool("Model", true)));
         WINGS = reg(new Module("Wings", "Canh anh sang phia sau lung", Category.VISUAL, true, false)
                 .add(Setting.mode("Style", 0, st))
                 .add(Setting.slider("Density", 14, 4, 40, 1))
                 .add(Setting.slider("Size", 1, 0.6, 1.8, 0.1))
                 .add(Setting.slider("Flap Speed", 4, 1, 10, 1))
-                .add(Setting.bool("First Person", true)));
+                .add(Setting.bool("First Person", true))
+                .add(Setting.bool("Model", true)));
         DEATH = reg(new Module("Death Animation", "Hieu ung khi nguoi/quai chet", Category.VISUAL, true, false)
                 .add(Setting.mode("Effect", 0, "Soul Rise", "Burst", "Ring Wave"))
                 .add(Setting.mode("Style", 0, st))
@@ -76,6 +78,8 @@ public final class ModuleManager {
         FLIES = reg(new Module("Fireflies", "Dom dom / hat sang bay quanh ban", Category.VISUAL, true, false)
                 .add(Setting.mode("Style", 0, st))
                 .add(Setting.slider("Density", 2, 1, 8, 1)));
+        SWING = reg(new Module("Swing Animation", "Lam cham animation vung tay (chi hinh anh)", Category.VISUAL, true, false)
+                .add(Setting.slider("Slowdown", 1.8, 1.0, 4.0, 0.1)));
         SKY = reg(new Module("Sky Tint", "Phu mau bau troi + vien sang man hinh", Category.VISUAL, true, false)
                 .add(Setting.mode("Mode", 0, "Theme", "Sunset", "Night", "Aurora"))
                 .add(Setting.slider("Strength", 20, 5, 60, 1))
@@ -94,7 +98,10 @@ public final class ModuleManager {
                 .add(Setting.slider("Opacity", 70, 20, 100, 1))
                 .add(Setting.slider("Radius", 4, 0, 8, 1))
                 .add(Setting.bool("Glow", true))
-                .add(Setting.bool("Text Shadow", true)));
+                .add(Setting.bool("Text Shadow", true))
+                .add(Setting.mode("Menu Key", 0, "RShift + Insert", "Right Shift", "Right Ctrl", "Right Alt", "Insert", "Home"))
+                .add(Setting.mode("Effect Engine", 0, "Overlay", "World"))
+                .add(Setting.bool("Debug Info", true)));
         THEME.expanded = true;
 
         LAYOUT = reg(new Module("Layout", "Dich vi tri cac thanh HUD (pixel)", Category.THEME, false, true)

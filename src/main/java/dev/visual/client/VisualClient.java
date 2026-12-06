@@ -13,14 +13,18 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class VisualClient implements ClientModInitializer {
     public static final String ID = "visualclient";
+    public static final Logger LOGGER = LoggerFactory.getLogger("VisualClient");
     private boolean prevKey;
 
     @Override
     public void onInitializeClient() {
         ModuleManager.init();
+        LOGGER.info("[VisualClient] loaded (v1.5.0). Menu key setting = {}", ModuleManager.THEME.num("Menu Key"));
 
         // Sky tint ve duoi cung, HUD ve len tren
         HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS,
@@ -40,7 +44,17 @@ public class VisualClient implements ClientModInitializer {
 
     private void tick(MinecraftClient mc) {
         if (mc.getWindow() == null) return;
-        boolean down = GLFW.glfwGetKey(mc.getWindow().getHandle(), GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+        long win = mc.getWindow().getHandle();
+        boolean rshift = GLFW.glfwGetKey(win, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+        boolean insert = GLFW.glfwGetKey(win, GLFW.GLFW_KEY_INSERT) == GLFW.GLFW_PRESS;
+        boolean down = switch ((int) ModuleManager.THEME.num("Menu Key")) {
+            case 1 -> rshift;
+            case 2 -> GLFW.glfwGetKey(win, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS;
+            case 3 -> GLFW.glfwGetKey(win, GLFW.GLFW_KEY_RIGHT_ALT) == GLFW.GLFW_PRESS;
+            case 4 -> insert;
+            case 5 -> GLFW.glfwGetKey(win, GLFW.GLFW_KEY_HOME) == GLFW.GLFW_PRESS;
+            default -> rshift || insert;
+        };
         if (down && !prevKey) {
             if (mc.currentScreen == null && mc.player != null) {
                 mc.setScreen(new ClickGuiScreen());
