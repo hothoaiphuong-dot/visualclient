@@ -43,7 +43,7 @@ public final class Hud {
         if (ModuleManager.LIST.enabled) list(c, tr, sw + off("List X"), off("List Y"));
     }
 
-    /** Phu mau bau troi + vien sang (ve duoi cac phan HUD khac). */
+    /** Phu mau bau troi (chi phan tren duong chan troi) + sao + vien sang. Ve duoi cac phan HUD khac. */
     public static void renderSky(DrawContext c, RenderTickCounter tick) {
         Module m = ModuleManager.SKY;
         MinecraftClient mc = MinecraftClient.getInstance();
@@ -62,7 +62,43 @@ public final class Hud {
             }
             default -> { top = Gfx.accent(0); bot = Gfx.accent(2f); }
         }
-        c.fillGradient(0, 0, sw, sh, Gfx.withAlpha(top, (int) (255 * s)), Gfx.withAlpha(bot, (int) (255 * s * 0.7f)));
+
+        double fov = mc.options.getFov().getValue();
+        boolean skyOnly = m.bool("Sky Only");
+        int hy = sh; // y cua duong chan troi tren man hinh
+        if (skyOnly) {
+            double t = Math.tan(Math.toRadians(mc.player.getPitch())) / Math.tan(Math.toRadians(fov / 2));
+            hy = (int) (sh / 2.0 - t * sh / 2.0);
+            hy = Math.max(0, Math.min(sh, hy));
+        }
+        if (hy > 0) {
+            c.fillGradient(0, 0, sw, hy, Gfx.withAlpha(top, (int) (255 * s)), Gfx.withAlpha(bot, (int) (255 * s * 0.7f)));
+            if (skyOnly) { // vang sang sat duong chan troi
+                c.fillGradient(0, Math.max(0, hy - sh / 5), sw, hy, 0x00000000, Gfx.withAlpha(bot, (int) (255 * s * 0.9f)));
+            }
+        }
+        if (skyOnly && hy < sh) {
+            c.fill(0, hy, sw, sh, Gfx.withAlpha(bot, (int) (255 * s * 0.12f)));
+        }
+
+        if (m.bool("Stars") && hy > 8) {
+            double yawP = mc.player.getYaw(), pitchP = mc.player.getPitch();
+            double hfov = fov * sw / (double) sh;
+            for (int i = 0; i < 110; i++) {
+                double sy = (i * 137.508) % 360;
+                double se = 4 + ((i * 7919) % 1000) / 1000.0 * 80;
+                double dy = ((sy - yawP + 540) % 360 + 360) % 360 - 180;
+                if (Math.abs(dy) > hfov / 2 + 4) continue;
+                int x = (int) (sw / 2.0 + dy / hfov * sw);
+                int y = (int) (sh / 2.0 + ((-se) - pitchP) / fov * sh);
+                if (y < 0 || y >= hy) continue;
+                float tw = (float) (0.5 + 0.5 * Math.sin(time * 2 + i));
+                int a = (int) (255 * (0.35 + 0.65 * tw) * Math.min(1f, 0.4f + s * 2f));
+                int sz = (i % 5 == 0) ? 2 : 1;
+                c.fill(x, y, x + sz, y + sz, Gfx.withAlpha(0xFFFFFFFF, a));
+            }
+        }
+
         if (m.bool("Vignette")) {
             int acc = Gfx.accent(1f), th = 48;
             for (int i = 0; i < th; i++) {

@@ -85,18 +85,36 @@ public final class Fx {
     }
 
     // ------------------------------------------------------------ player trail
+    private static boolean firstPerson(MinecraftClient mc) {
+        return mc.options.getPerspective().isFirstPerson();
+    }
+
     private static void trail(MinecraftClient mc, ClientPlayerEntity p) {
         Module m = ModuleManager.TRAIL;
         Vec3d v = p.getVelocity();
         boolean moving = v.horizontalLength() > 0.03 || (!p.isOnGround() && v.lengthSquared() > 0.01);
         if (!moving) return;
         int n = (int) m.num("Density");
+        boolean fp = firstPerson(mc) && m.bool("First Person");
+        double hl = Math.max(0.0001, v.horizontalLength());
+        double dx = v.x / hl, dz = v.z / hl; // huong di chuyen
         for (int i = 0; i < n; i++) {
-            spawn(mc, style(m),
-                    p.getX() + (R.nextDouble() - 0.5) * 0.5,
-                    p.getY() + 0.1 + R.nextDouble() * 1.0,
-                    p.getZ() + (R.nextDouble() - 0.5) * 0.5,
-                    0, 0.01, 0, col(R.nextFloat() * 2f), f(m, "Size"), 0);
+            if (fp) {
+                // goc nhin thu nhat: hat nam o hai ben phia truoc, bay vut qua man hinh khi ban chay
+                double side = R.nextBoolean() ? 1 : -1;
+                double ahead = 1.0 + R.nextDouble() * 1.8, lat = 0.5 + R.nextDouble() * 1.0;
+                spawn(mc, style(m),
+                        p.getX() + dx * ahead - dz * lat * side,
+                        p.getEyeY() - 0.8 + R.nextDouble() * 1.0,
+                        p.getZ() + dz * ahead + dx * lat * side,
+                        0, 0, 0, col(R.nextFloat() * 2f), f(m, "Size") * 0.8f, 14);
+            } else {
+                spawn(mc, style(m),
+                        p.getX() + (R.nextDouble() - 0.5) * 0.5,
+                        p.getY() + 0.1 + R.nextDouble() * 1.0,
+                        p.getZ() + (R.nextDouble() - 0.5) * 0.5,
+                        0, 0.01, 0, col(R.nextFloat() * 2f), f(m, "Size"), 0);
+            }
         }
     }
 
@@ -127,29 +145,33 @@ public final class Fx {
     private static void halo(MinecraftClient mc, ClientPlayerEntity p) {
         Module m = ModuleManager.HALO;
         int n = (int) m.num("Points");
-        double r = m.num("Radius");
-        double y = p.getY() + p.getHeight() + m.num("Height");
+        boolean fp = firstPerson(mc) && m.bool("First Person");
+        // goc nhin thu nhat: vong lon hon, nam phia tren tam nhin nen luon thay o mep tren man hinh
+        double r = fp ? Math.max(0.9, m.num("Radius") * 2.2) : m.num("Radius");
+        double y = fp ? p.getEyeY() + 0.45 : p.getY() + p.getHeight() + m.num("Height");
         for (int i = 0; i < n; i++) {
             double a = phase * 0.6 + i * Math.PI * 2 / n;
             spawn(mc, style(m),
                     p.getX() + Math.cos(a) * r, y, p.getZ() + Math.sin(a) * r,
-                    0, 0, 0, col(i / (float) n * 2f), f(m, "Size"), 4);
+                    0, 0, 0, col(i / (float) n * 2f), f(m, "Size") * (fp ? 0.7f : 1f), 4);
         }
     }
 
     // ------------------------------------------------------------ wings
     private static void wings(MinecraftClient mc, ClientPlayerEntity p) {
         Module m = ModuleManager.WINGS;
+        boolean fp = firstPerson(mc) && m.bool("First Person");
         int n = (int) m.num("Density");
+        if (fp) n = Math.max(3, n / 2);
         float size = f(m, "Size");
-        double yaw = Math.toRadians(p.getBodyYaw());
+        double yaw = Math.toRadians(fp ? p.getYaw() : p.getBodyYaw());
         double fx = -Math.sin(yaw), fz = Math.cos(yaw);
         double rx = -Math.cos(yaw), rz = -Math.sin(yaw);
         boolean sneak = p.isSneaking();
-        double base = sneak ? 0.15 : 0.55;
+        double base = fp ? 0.15 : (sneak ? 0.15 : 0.55);
         double amp = p.isOnGround() ? 0.15 : 0.45;
         double ang = base + amp * Math.sin(tick * 0.12 * m.num("Flap Speed"));
-        double cy = p.getY() + (sneak ? 1.1 : 1.3);
+        double cy = fp ? p.getEyeY() - 0.75 : p.getY() + (sneak ? 1.1 : 1.3);
 
         for (int side = -1; side <= 1; side += 2) {
             for (int i = 0; i < n; i++) {
@@ -164,13 +186,19 @@ public final class Fx {
                     py *= k;
                 }
                 double out = px * size;
-                double wx = side * (0.18 + out * Math.cos(ang));
-                double back = 0.18 + out * Math.sin(ang);
+                double wx, back;
+                if (fp) { // goc nhin thu nhat: canh nam o hai ben, hoi lech ra phia truoc de luon vao tam nhin
+                    wx = side * (0.45 + out * Math.cos(ang));
+                    back = -1.15 + out * Math.sin(ang);
+                } else {
+                    wx = side * (0.18 + out * Math.cos(ang));
+                    back = 0.18 + out * Math.sin(ang);
+                }
                 spawn(mc, style(m),
                         p.getX() + rx * wx - fx * back,
                         cy + py * size,
                         p.getZ() + rz * wx - fz * back,
-                        0, 0, 0, col((float) px * 0.8f), 0.8f * size, 4);
+                        0, 0, 0, col((float) px * 0.8f), (fp ? 0.55f : 0.8f) * size, 4);
             }
         }
     }
