@@ -1,26 +1,45 @@
-# Visual Client 1.5.0 — recovery/inspection kit
+# Visual Client 1.6.0 — Rebuild Notes (NOT A FIXED MOD)
 
-## Important: this is NOT a fixed 1.6.0 client
+This package is a reproducible inspection/recovery handoff based on the uploaded `visualclient-1.5.0.jar`.
 
-The supplied JAR contains compiled `.class` files and Fabric metadata, but no Java source files, Gradle project, or Gradle wrapper. This kit preserves the original JAR and includes bytecode listings to help recover/rebuild the project.
+**Important:** It does not contain a completed 1.6.0 source project or a fixed JAR. The uploaded JAR contains compiled `.class` files only; no `.java`, Gradle build files, Gradle wrapper, or dependency lockfiles were present. Renaming the JAR or editing `fabric.mod.json` alone would not implement the requested fixes.
 
-I have **not** changed Wing/Halo positioning, animation, click-GUI keybinds, or FPS settings. Repackaging the original classes as a new JAR would not implement those fixes.
+## Confirmed metadata from the original JAR
 
-## What was verified from the JAR
-
-- Fabric mod id: `visualclient`
+- Mod ID: `visualclient` (keep this stable)
+- Display name: `Visual Client`
 - Version: `1.5.0`
 - Minecraft dependency: `~1.21.11`
-- Java dependency: `>=21`
-- Fabric Loader dependency: `>=0.18.4`
-- Existing entrypoint: `dev.visual.client.VisualClient`
-- Existing mixin config: `visualclient.mixins.json`
-- Existing relevant classes include `Fx`, `FxRender`, `Models`, `Config`, and `ClickGuiScreen`.
+- Fabric Loader: `>=0.18.4`
+- Java: `>=21`
+- Client entrypoint: `dev.visual.client.VisualClient`
+- Click GUI default key: Right Shift (as stated in mod description)
 
-## GitHub
+## Findings from bytecode inspection
 
-You can upload this ZIP to a private GitHub repository for safekeeping and inspection. It is not yet a source project that GitHub Actions can compile into a modified client. To build a genuinely modified JAR, the Java source project (or a recoverable decompilation plus the matching Minecraft/Fabric build setup) is still required.
+1. `FxRender.camera(...)` obtains a tick-delta interpolated player position via `PlayerEntity.getLerpedPos(tickDelta)` (intermediary method `method_30950`) and stores it in `Cam.feetX/Y/Z`.
+2. `Models.wings(...)` and `Models.halo(...)` build their model geometry from those `Cam.feet*` coordinates. The model renderer is therefore already anchored to the interpolated local-player position in this code path; the reported crosshair-following symptom cannot be proven from this method alone.
+3. The particle-style Wing/Halo paths in `Fx.tick(...)` call `spawn(...)`, which forwards fixed world coordinates to the particle manager. Those are independent world particles after spawning, not attached render objects. This explains why trails/particles can appear to drift or remain behind instead of behaving like a rigid player-attached model.
+4. `FxRender` updates custom particles once per tick (`update()` increments position by velocity and damps velocity by `0.94`). The draw path must interpolate previous/current particle positions to avoid visible stepping; this should be checked in the next source-level implementation.
+5. The existing module/setting framework and config persistence exist (`ModuleManager`, `Setting`, `Config`). A new Settings tab/keybind capture/performance controls need source-level integration; they are not safely implementable by changing the mod metadata.
 
-## Next required input
+## Recommended implementation plan for 1.6.0
 
-Best option: provide the original project ZIP containing `src/`, `build.gradle` or `build.gradle.kts`, `gradle.properties`, and `settings.gradle` (if present). If source is unavailable, say so and the next step is source recovery/decompilation; recovered output must be checked and rebuilt against the exact Minecraft/Fabric versions before testing in-game.
+- Separate attached geometry (Wing/Halo model) from free world particles (trails/sparkles). Do not use spawned world particles as the anchor for a persistent model.
+- Use one interpolated player anchor for every attached visual in the render callback. Use the same tick delta for player position, body yaw, and animation phase.
+- Store previous/current particle positions and interpolate during rendering; keep world particles explicitly marked as detached.
+- Add a Settings category/page to Click GUI with keybind capture, animation quality, particle cap, visual distance, and reduced-effects mode.
+- Persist settings through the existing `Config` mechanism and provide defaults for old config files.
+- Preserve mod ID `visualclient`; set metadata version and output filename to `1.6.0` only after a successful build.
+
+## Build status
+
+No 1.6.0 build was attempted: there is no recoverable Java source or Gradle project in the uploaded archive, and this environment has no Fabric/Minecraft build dependencies cached. A trustworthy runnable JAR cannot be produced from the current evidence without reconstructing the source and validating against the exact Minecraft/Fabric mappings.
+
+## Contents
+
+- `original/visualclient-1.5.0.jar` — untouched original
+- `analysis/fabric.mod.json` — original mod metadata
+- `analysis/visualclient.mixins.json` — original mixin config
+- `analysis/javap-all.txt` — bytecode disassembly collected from the original
+- `scripts/inspect.sh` — repeatable local inspection commands
