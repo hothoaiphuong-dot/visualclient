@@ -1,5 +1,6 @@
 package dev.visual.client.fx;
 
+import dev.visual.client.Perf;
 import dev.visual.client.module.Module;
 import dev.visual.client.module.ModuleManager;
 import dev.visual.client.render.Gfx;
@@ -57,6 +58,7 @@ public final class Fx {
 
     private static void spawn(MinecraftClient mc, int style, double x, double y, double z,
                               double vx, double vy, double vz, int rgb, float scale, int life) {
+        if (Perf.density() < 1f && R.nextFloat() > Perf.density()) return;
         if ((int) ModuleManager.THEME.num("Effect Engine") == 0) { // Overlay: tu ve len man hinh
             FxRender.add(style, x, y, z, vx, vy, vz, rgb, scale, life);
             return;
@@ -72,13 +74,38 @@ public final class Fx {
         if (p != null && life > 0) p.setMaxAge(life);
     }
 
+    /** Hieu ung gan vao nguoi choi: frame 1 = than, frame 2 = huong nhin. Toa do cuc bo (phai, len, truoc). */
+    private static void spawnLocal(MinecraftClient mc, int frame, double lx, double ly, double lz,
+                                   int style, int rgb, float scale, int life) {
+        if (Perf.density() < 1f && R.nextFloat() > Perf.density()) return;
+        if ((int) ModuleManager.THEME.num("Effect Engine") == 0) {
+            FxRender.addLocal(frame, lx, ly, lz, style, rgb, scale, life);
+            return;
+        }
+        double[] w = toWorld(mc.player, frame, lx, ly, lz);
+        spawn(mc, style, w[0], w[1], w[2], 0, 0, 0, rgb, scale, life);
+    }
+
+    private static double[] toWorld(ClientPlayerEntity p, int frame, double lx, double ly, double lz) {
+        if (frame == 1) {
+            double y = Math.toRadians(p.getBodyYaw());
+            double fx = -Math.sin(y), fz = Math.cos(y), rx = -Math.cos(y), rz = -Math.sin(y);
+            return new double[]{p.getX() + rx * lx + fx * lz, p.getY() + ly, p.getZ() + rz * lx + fz * lz};
+        }
+        double yaw = Math.toRadians(p.getYaw()), pit = Math.toRadians(p.getPitch());
+        double fx = -Math.sin(yaw) * Math.cos(pit), fy = -Math.sin(pit), fz = Math.cos(yaw) * Math.cos(pit);
+        double rx = -Math.cos(yaw), rz = -Math.sin(yaw);
+        double ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;
+        Vec3d e = p.getEyePos();
+        return new double[]{e.x + rx * lx + ux * ly + fx * lz, e.y + uy * ly + fy * lz, e.z + rz * lx + uz * ly + fz * lz};
+    }
+
     // ------------------------------------------------------------ tick
     public static void tick(MinecraftClient mc) {
         if (mc.world == null || mc.player == null || mc.isPaused()) return;
         tick++;
         ticks++;
         phase += 0.35;
-        FxRender.lastTick = System.nanoTime();
         FxRender.update();
         if (ModuleManager.THEME.bool("Debug Info") && tick % 100 == 1 && mc.player != null) {
             Vec3d lk = mc.player.getRotationVec(1f);
@@ -92,8 +119,6 @@ public final class Fx {
 
         if (ModuleManager.TRAIL.enabled) trail(mc, p);
         if (ModuleManager.AURA.enabled) handAura(mc, p);
-        if (ModuleManager.HALO.enabled) halo(mc, p);
-        if (ModuleManager.WINGS.enabled) wings(mc, p);
         if (ModuleManager.RINGS.enabled) stepRings(mc, p);
         if (ModuleManager.FLIES.enabled) fireflies(mc, p);
     }
@@ -135,87 +160,14 @@ public final class Fx {
     // ------------------------------------------------------------ hand aura
     private static void handAura(MinecraftClient mc, ClientPlayerEntity p) {
         Module m = ModuleManager.AURA;
-        Vec3d look = p.getRotationVec(1f);
-        double yaw = Math.toRadians(p.getYaw());
-        double rx = -Math.cos(yaw), rz = -Math.sin(yaw);
         double side = p.getMainArm() == Arm.RIGHT ? 1 : -1;
-        Vec3d eye = p.getEyePos();
-        double hx = eye.x + look.x * 0.5 + rx * 0.38 * side;
-        double hy = eye.y + look.y * 0.5 - 0.32;
-        double hz = eye.z + look.z * 0.5 + rz * 0.38 * side;
         int n = (int) m.num("Density");
         for (int i = 0; i < n; i++) {
             double a = phase * 2 + i * Math.PI * 2 / n;
             double r = 0.13;
-            spawn(mc, style(m),
-                    hx + rx * Math.cos(a) * r,
-                    hy + Math.sin(a) * r,
-                    hz + rz * Math.cos(a) * r,
-                    0, 0.004, 0, col(i * 0.3f), f(m, "Size") * 0.8f, 6);
-        }
-    }
-
-    // ------------------------------------------------------------ halo
-    private static void halo(MinecraftClient mc, ClientPlayerEntity p) {
-        Module m = ModuleManager.HALO;
-        if (m.bool("Model")) return; // model 3D duoc ve rieng
-        int n = (int) m.num("Points");
-        boolean fp = firstPerson(mc) && m.bool("First Person");
-        // goc nhin thu nhat: vong lon hon, nam phia tren tam nhin nen luon thay o mep tren man hinh
-        double r = fp ? Math.max(0.9, m.num("Radius") * 2.2) : m.num("Radius");
-        double y = fp ? p.getEyeY() + 0.45 : p.getY() + p.getHeight() + m.num("Height");
-        for (int i = 0; i < n; i++) {
-            double a = phase * 0.6 + i * Math.PI * 2 / n;
-            spawn(mc, style(m),
-                    p.getX() + Math.cos(a) * r, y, p.getZ() + Math.sin(a) * r,
-                    0, 0, 0, col(i / (float) n * 2f), f(m, "Size") * (fp ? 0.7f : 1f), 4);
-        }
-    }
-
-    // ------------------------------------------------------------ wings
-    private static void wings(MinecraftClient mc, ClientPlayerEntity p) {
-        Module m = ModuleManager.WINGS;
-        if (m.bool("Model")) return; // model 3D duoc ve rieng
-        boolean fp = firstPerson(mc) && m.bool("First Person");
-        int n = (int) m.num("Density");
-        if (fp) n = Math.max(3, n / 2);
-        float size = f(m, "Size");
-        double yaw = Math.toRadians(fp ? p.getYaw() : p.getBodyYaw());
-        double fx = -Math.sin(yaw), fz = Math.cos(yaw);
-        double rx = -Math.cos(yaw), rz = -Math.sin(yaw);
-        boolean sneak = p.isSneaking();
-        double base = fp ? 0.15 : (sneak ? 0.15 : 0.55);
-        double amp = p.isOnGround() ? 0.15 : 0.45;
-        double ang = base + amp * Math.sin(tick * 0.12 * m.num("Flap Speed"));
-        double cy = fp ? p.getEyeY() - 0.75 : p.getY() + (sneak ? 1.1 : 1.3);
-
-        for (int side = -1; side <= 1; side += 2) {
-            for (int i = 0; i < n; i++) {
-                int s = R.nextInt(WING.length);
-                double[] a = WING[s], b = WING[(s + 1) % WING.length];
-                double t = R.nextDouble();
-                double px = a[0] + (b[0] - a[0]) * t;
-                double py = a[1] + (b[1] - a[1]) * t;
-                if (R.nextFloat() < 0.45f) { // to day canh
-                    double k = 0.25 + 0.75 * R.nextDouble();
-                    px = 0.1 + (px - 0.1) * k;
-                    py *= k;
-                }
-                double out = px * size;
-                double wx, back;
-                if (fp) { // goc nhin thu nhat: canh nam o hai ben, hoi lech ra phia truoc de luon vao tam nhin
-                    wx = side * (0.55 + out * Math.cos(ang));
-                    back = -1.4 + out * Math.sin(ang);
-                } else {
-                    wx = side * (0.18 + out * Math.cos(ang));
-                    back = 0.18 + out * Math.sin(ang);
-                }
-                spawn(mc, style(m),
-                        p.getX() + rx * wx - fx * back,
-                        cy + py * size,
-                        p.getZ() + rz * wx - fz * back,
-                        0, 0, 0, col((float) px * 0.8f), (fp ? 0.55f : 0.8f) * size, 4);
-            }
+            // gan vao huong nhin: luon nam o vi tri tay, di chuyen muot theo camera
+            spawnLocal(mc, 2, 0.4 * side + Math.cos(a) * r, -0.3 + Math.sin(a) * r, 0.6,
+                    style(m), col(i * 0.3f), f(m, "Size") * 0.8f, 4);
         }
     }
 
@@ -253,7 +205,7 @@ public final class Fx {
     // ------------------------------------------------------------ death animation
     private static void deaths(MinecraftClient mc) {
         Module m = ModuleManager.DEATH;
-        double range = m.num("Range");
+        double range = Math.min(m.num("Range"), Perf.range());
         for (Entity e : mc.world.getEntities()) {
             if (!(e instanceof LivingEntity le)) continue;
             if (le.deathTime <= 0 || !DEAD.add(le.getId())) continue;

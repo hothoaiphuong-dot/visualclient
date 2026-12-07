@@ -115,7 +115,7 @@ public class ClickGuiScreen extends Screen {
             }
             c.drawText(tr, cats[i].label, bx + 14, by + 8, a(sel ? 0xFFFFFFFF : 0xFFB0B0C4), false);
         }
-        c.drawText(tr, "v1.5.0", x + 18, y + H - 22, a(0xFF5E5E72), false);
+        c.drawText(tr, "v1.7.0", x + 18, y + H - 22, a(0xFF5E5E72), false);
 
         // content
         int cx = x + SIDE + 12, cy = y + 46, cw = W - SIDE - 24, ch = H - 58;

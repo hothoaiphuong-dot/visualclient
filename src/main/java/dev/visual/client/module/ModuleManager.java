@@ -8,7 +8,7 @@ import java.util.List;
 public final class ModuleManager {
     private static final List<Module> ALL = new ArrayList<>();
 
-    public static Module WATERMARK, INFO, COORDS, KEYS, ARMOR, LIST, THEME, LAYOUT;
+    public static Module MENU, SETTINGS, WATERMARK, INFO, COORDS, KEYS, ARMOR, LIST, THEME, LAYOUT;
     public static Module TRAIL, AURA, HALO, WINGS, DEATH, HIT, RINGS, FLIES, SKY, SWING;
 
     private ModuleManager() {}
@@ -48,21 +48,19 @@ public final class ModuleManager {
                 .add(Setting.mode("Style", 0, st))
                 .add(Setting.slider("Density", 4, 1, 12, 1))
                 .add(Setting.slider("Size", 1, 0.5, 2, 0.1)));
-        HALO = reg(new Module("Halo", "Vong sang tren dau", Category.VISUAL, true, false)
-                .add(Setting.mode("Style", 0, st))
-                .add(Setting.slider("Points", 14, 6, 32, 1))
+        HALO = reg(new Module("Halo", "Vong sang model 3D tren dau (goc nhin thu ba)", Category.VISUAL, true, false)
+                .add(Setting.mode("Halo Type", 0, "Ring", "Double Ring", "Crown"))
                 .add(Setting.slider("Radius", 0.35, 0.2, 0.7, 0.05))
                 .add(Setting.slider("Height", 0.3, 0.1, 0.8, 0.05))
-                .add(Setting.slider("Size", 0.8, 0.5, 2, 0.1))
-                .add(Setting.bool("First Person", true))
-                .add(Setting.bool("Model", true)));
-        WINGS = reg(new Module("Wings", "Canh anh sang phia sau lung", Category.VISUAL, true, false)
-                .add(Setting.mode("Style", 0, st))
-                .add(Setting.slider("Density", 14, 4, 40, 1))
+                .add(Setting.slider("Thickness", 0.08, 0.03, 0.2, 0.01))
+                .add(Setting.slider("Spin Speed", 3, 1, 10, 1))
+                .add(Setting.slider("Opacity", 85, 30, 100, 5)));
+        WINGS = reg(new Module("Wings", "Canh model 3D co animation (goc nhin thu ba)", Category.VISUAL, true, false)
+                .add(Setting.mode("Wing Type", 0, "Dragon", "Shadow", "Angel", "Butterfly", "Crystal"))
                 .add(Setting.slider("Size", 1, 0.6, 1.8, 0.1))
                 .add(Setting.slider("Flap Speed", 4, 1, 10, 1))
-                .add(Setting.bool("First Person", true))
-                .add(Setting.bool("Model", true)));
+                .add(Setting.slider("Animation", 1, 0, 2, 0.1))
+                .add(Setting.slider("Opacity", 85, 30, 100, 5)));
         DEATH = reg(new Module("Death Animation", "Hieu ung khi nguoi/quai chet", Category.VISUAL, true, false)
                 .add(Setting.mode("Effect", 0, "Soul Rise", "Burst", "Ring Wave"))
                 .add(Setting.mode("Style", 0, st))
@@ -87,6 +85,19 @@ public final class ModuleManager {
                 .add(Setting.bool("Stars", true))
                 .add(Setting.bool("Vignette", true)));
 
+        MENU = reg(new Module("Menu", "Doi phim mo ClickGUI", Category.SETTINGS, false, true)
+                .add(Setting.mode("Menu Key", 0, "RShift + Insert", "Right Shift", "Right Ctrl", "Right Alt", "Insert", "Home")));
+        MENU.expanded = true;
+
+        SETTINGS = reg(new Module("Performance", "Giam hieu ung de tang FPS", Category.SETTINGS, false, true)
+                .add(Setting.bool("FPS Boost", false))
+                .add(Setting.slider("Effect Density", 100, 10, 100, 5))
+                .add(Setting.slider("Max Effects", 1000, 100, 1400, 100))
+                .add(Setting.mode("Glow Quality", 0, "High", "Medium", "Low", "Off"))
+                .add(Setting.mode("Model Detail", 0, "High", "Low"))
+                .add(Setting.slider("Effect Range", 32, 8, 48, 4)));
+        SETTINGS.expanded = true;
+
         THEME = reg(new Module("Appearance", "Theme, gradient, kieu panel", Category.THEME, false, true)
                 .add(Setting.mode("Preset", 1, dev.visual.client.render.Gfx.PRESETS))
                 .add(Setting.slider("Hue", 275, 0, 360, 1))
@@ -99,7 +110,6 @@ public final class ModuleManager {
                 .add(Setting.slider("Radius", 4, 0, 8, 1))
                 .add(Setting.bool("Glow", true))
                 .add(Setting.bool("Text Shadow", true))
-                .add(Setting.mode("Menu Key", 0, "RShift + Insert", "Right Shift", "Right Ctrl", "Right Alt", "Insert", "Home"))
                 .add(Setting.mode("Effect Engine", 0, "Overlay", "World"))
                 .add(Setting.bool("Debug Info", true)));
         THEME.expanded = true;

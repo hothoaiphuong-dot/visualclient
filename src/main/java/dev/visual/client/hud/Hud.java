@@ -59,7 +59,7 @@ public final class Hud {
         if (mc.player == null) return;
         Module sky = ModuleManager.SKY;
         if (sky != null && sky.enabled) drawSky(c, sky, mc);
-        dev.visual.client.fx.FxRender.render(c, mc);
+        dev.visual.client.fx.FxRender.render(c, mc, tick.getTickProgress(false));
         if (ModuleManager.THEME.bool("Debug Info")) {
             String t = "FX " + (ModuleManager.THEME.num("Effect Engine") == 0 ? "Overlay" : "World")
                     + " | ticks " + dev.visual.client.fx.Fx.ticks
@@ -108,7 +108,7 @@ public final class Hud {
         if (m.bool("Stars") && hy > 8) {
             double yawP = mc.player.getYaw(), pitchP = mc.player.getPitch();
             double hfov = fov * sw / (double) sh;
-            for (int i = 0; i < 110; i++) {
+            for (int i = 0; i < (dev.visual.client.Perf.boost() ? 40 : 110); i++) {
                 double sy = (i * 137.508) % 360;
                 double se = 4 + ((i * 7919) % 1000) / 1000.0 * 80;
                 double dy = ((sy - yawP + 540) % 360 + 360) % 360 - 180;
@@ -124,7 +124,7 @@ public final class Hud {
         }
 
         if (m.bool("Vignette")) {
-            int acc = Gfx.accent(1f), th = 48;
+            int acc = Gfx.accent(1f), th = dev.visual.client.Perf.boost() ? 20 : 48;
             for (int i = 0; i < th; i++) {
                 float k = 1f - i / (float) th;
                 int col = Gfx.withAlpha(acc, (int) (170 * s * 1.6f * k * k));
@@ -277,7 +277,7 @@ public final class Hud {
     private static void list(DrawContext c, TextRenderer tr, int sw, int yOff) {
         boolean bg = ModuleManager.LIST.bool("Background");
         List<Module> en = ModuleManager.all().stream()
-                .filter(m -> m.enabled && m.category != Category.THEME && m != ModuleManager.LIST)
+                .filter(m -> m.enabled && (m.category == Category.HUD || m.category == Category.VISUAL) && m != ModuleManager.LIST)
                 .sorted(Comparator.comparingInt((Module m) -> -tr.getWidth(m.name)))
                 .toList();
         int y = 6 + yOff, i = 0;

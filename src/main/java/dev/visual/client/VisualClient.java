@@ -24,7 +24,7 @@ public class VisualClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ModuleManager.init();
-        LOGGER.info("[VisualClient] loaded (v1.5.0). Menu key setting = {}", ModuleManager.THEME.num("Menu Key"));
+        LOGGER.info("[VisualClient] loaded (v1.7.0). Menu key setting = {}", ModuleManager.MENU.num("Menu Key"));
 
         // Sky tint ve duoi cung, HUD ve len tren
         HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS,
@@ -47,7 +47,7 @@ public class VisualClient implements ClientModInitializer {
         long win = mc.getWindow().getHandle();
         boolean rshift = GLFW.glfwGetKey(win, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
         boolean insert = GLFW.glfwGetKey(win, GLFW.GLFW_KEY_INSERT) == GLFW.GLFW_PRESS;
-        boolean down = switch ((int) ModuleManager.THEME.num("Menu Key")) {
+        boolean down = switch ((int) ModuleManager.MENU.num("Menu Key")) {
             case 1 -> rshift;
             case 2 -> GLFW.glfwGetKey(win, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS;
             case 3 -> GLFW.glfwGetKey(win, GLFW.GLFW_KEY_RIGHT_ALT) == GLFW.GLFW_PRESS;

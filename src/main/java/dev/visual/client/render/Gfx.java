@@ -93,7 +93,7 @@ public final class Gfx {
         int op = (int) (t.num("Opacity") / 100.0 * 255);
         int acc = accent(0);
 
-        if (t.bool("Glow")) {
+        if (t.bool("Glow") && !dev.visual.client.Perf.boost()) {
             for (int i = 3; i >= 1; i--) rrect(c, x - i * 2, y - i * 2, w + i * 4, h + i * 4, r + i * 2, withAlpha(acc, 9));
         }
         if (style == 1) { // Solid
