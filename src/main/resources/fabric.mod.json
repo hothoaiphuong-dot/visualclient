@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "visualclient",
   "version": "${version}",
-  "name": "Visual Client",
-  "description": "Client HUD + ClickGUI (Right Shift). Chi gom tinh nang hien thi, khong co cheat.",
+  "name": "PTK Client",
+  "description": "PTK Client - HUD, ClickGUI va hieu ung visual (chi hinh anh).",
   "authors": [
     "you"
   ],

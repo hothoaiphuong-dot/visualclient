@@ -24,7 +24,7 @@ public class VisualClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ModuleManager.init();
-        LOGGER.info("[VisualClient] loaded (v1.7.0). Menu key setting = {}", ModuleManager.MENU.num("Menu Key"));
+        LOGGER.info("[PTK Client] loaded (v1.8.0). Menu key setting = {}", ModuleManager.MENU.num("Menu Key"));
 
         // Sky tint ve duoi cung, HUD ve len tren
         HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS,

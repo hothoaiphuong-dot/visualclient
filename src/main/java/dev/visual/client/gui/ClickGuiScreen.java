@@ -73,9 +73,7 @@ public class ClickGuiScreen extends Screen {
 
         TextRenderer tr = this.textRenderer;
 
-        // nen toi + glow accent o tren
-        c.fillGradient(0, 0, width, height, a(0xC0060610), a(0xD00C0818));
-        c.fillGradient(0, 0, width, height / 2, a(Gfx.withAlpha(Gfx.accent(0), 0x34)), 0x00000000);
+        GuiBackdrop.draw(c, width, height, fade);
 
         int x = (width - W) / 2;
         int y = (height - H) / 2 + (int) ((1f - fade) * 14);
@@ -83,10 +81,11 @@ public class ClickGuiScreen extends Screen {
         // bong do
         for (int i = 1; i <= 6; i++) Gfx.rrect(c, x - i, y - i, W + i * 2, H + i * 2, 10 + i, a(0x12000000));
         Gfx.rrect(c, x - 1, y - 1, W + 2, H + 2, 11, a(Gfx.withAlpha(Gfx.accent(0), 0x70)));
-        Gfx.rrect(c, x, y, W, H, 10, a(0xF2101016));
+        int wop = (int) (ModuleManager.GUI.num("Window Opacity") / 100.0 * 255);
+        Gfx.rrect(c, x, y, W, H, 10, a(Gfx.withAlpha(0x101016, wop)));
 
         // header
-        int ex = Gfx.gradientText(c, tr, "VISUAL", x + 16, y + 15, 0, 0.14f, true, fade);
+        int ex = Gfx.gradientText(c, tr, "PTK", x + 16, y + 15, 0, 0.14f, true, fade);
         c.drawText(tr, Text.literal(" CLIENT").formatted(net.minecraft.util.Formatting.BOLD), ex, y + 15,
                 a(0xFFFFFFFF), true);
         String hint = "LMB: toggle  |  RMB: settings  |  Menu key: close";
@@ -115,7 +114,7 @@ public class ClickGuiScreen extends Screen {
             }
             c.drawText(tr, cats[i].label, bx + 14, by + 8, a(sel ? 0xFFFFFFFF : 0xFFB0B0C4), false);
         }
-        c.drawText(tr, "v1.7.0", x + 18, y + H - 22, a(0xFF5E5E72), false);
+        c.drawText(tr, "v1.8.0", x + 18, y + H - 22, a(0xFF5E5E72), false);
 
         // content
         int cx = x + SIDE + 12, cy = y + 46, cw = W - SIDE - 24, ch = H - 58;

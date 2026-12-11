@@ -35,6 +35,10 @@ public final class FxRender {
         double lfx, lfy, lfz, lrx, lrz, lux, luy, luz; // huong nhin day du
         int sw, sh;
 
+        double bodyYawRad() {
+            return Math.atan2(-bfx, bfz);
+        }
+
         boolean project(double x, double y, double z, double[] o) {
             double dx = x - cx, dy = y - cy, dz = z - cz;
             double zc = dx * fx + dy * fy + dz * fz;
@@ -145,7 +149,7 @@ public final class FxRender {
             bodyInit = true;
         }
         double diff = ((target - smoothBody) % 360 + 540) % 360 - 180;
-        smoothBody += diff * (1 - Math.exp(-dt * 16));
+        smoothBody += diff * (1 - Math.exp(-dt * 30));
         double by = Math.toRadians(smoothBody);
         k.bfx = -Math.sin(by); k.bfz = Math.cos(by);
         k.brx = -Math.cos(by); k.brz = -Math.sin(by);
@@ -180,15 +184,11 @@ public final class FxRender {
     /** Goi moi frame (trong HUD). tp = tien trinh tick that su cua game (0..1). */
     public static void render(DrawContext c, MinecraftClient mc, double tp) {
         if (mc.player == null) return;
-        boolean models = (dev.visual.client.module.ModuleManager.WINGS.enabled
-                || dev.visual.client.module.ModuleManager.HALO.enabled)
-                && !mc.options.getPerspective().isFirstPerson();
-        if (LIST.isEmpty() && !models) return;
         double frac = Math.max(0, Math.min(1, tp));
         Cam cam = camera(c, mc, frac);
         int sw = cam.sw, sh = cam.sh;
 
-        if (models) Models.render(c, mc, cam, frac);
+        Models.renderAll(c, mc, cam, frac);
 
         int glow = Perf.glowLevel();
         double[] o = new double[3];
@@ -246,6 +246,9 @@ public final class FxRender {
         if (maxY - minY > cam.sh * 2 || maxX - minX > cam.sw * 2) return;
         int col = Gfx.withAlpha(0xFF000000 | (rgb & 0xFFFFFF), (int) (255 * alpha));
         int y0 = (int) Math.max(0, Math.floor(minY)), y1 = (int) Math.min(cam.sh, Math.ceil(maxY));
+        double rows = maxY - minY;
+        if (rows > 150) step *= 3;
+        else if (rows > 70) step *= 2;
         double[][] v = {pa, pb, pd};
         for (int y = y0; y < y1; y += step) {
             double yy = y + 0.5 * step;
@@ -275,14 +278,18 @@ public final class FxRender {
         if (len > 3000) return;
         double z = (pa[2] + pb[2]) / 2;
         int th = (int) Math.max(1, Math.min(8, worldThick / (z * cam.th) * cam.sh / 2.0));
-        int steps = (int) Math.min(180, Math.max(1, len / Math.max(1.0, th * 0.8)));
+        double spacing = Math.max(2.0, th * 1.5);
+        int steps = (int) Math.min(40, Math.max(1, Math.ceil(len / spacing)));
         int col = Gfx.withAlpha(0xFF000000 | (rgb & 0xFFFFFF), (int) (255 * alpha));
         int h = th / 2;
-        for (int s = 0; s <= steps; s++) {
-            double t = s / (double) steps;
-            int x = (int) (pa[0] + dx * t), y = (int) (pa[1] + dy * t);
-            if (x < -10 || y < -10 || x > cam.sw + 10 || y > cam.sh + 10) continue;
-            c.fill(x - h, y - h, x - h + th, y - h + th, col);
+        for (int s = 0; s < steps; s++) {
+            double t0 = s / (double) steps, t1 = (s + 1) / (double) steps;
+            int x0 = (int) (pa[0] + dx * t0), y0 = (int) (pa[1] + dy * t0);
+            int x1 = (int) (pa[0] + dx * t1), y1 = (int) (pa[1] + dy * t1);
+            int xa = Math.min(x0, x1) - h, xb = Math.max(x0, x1) - h + th;
+            int ya = Math.min(y0, y1) - h, yb = Math.max(y0, y1) - h + th;
+            if (xb < -10 || yb < -10 || xa > cam.sw + 10 || ya > cam.sh + 10) continue;
+            c.fill(xa, ya, xb, yb, col);
         }
     }
 }

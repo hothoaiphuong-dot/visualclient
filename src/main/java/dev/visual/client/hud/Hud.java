@@ -142,9 +142,9 @@ public final class Hud {
 
     // ---------- watermark ----------
     private static int watermark(DrawContext c, TextRenderer tr, int x, int y) {
-        int w = tr.getWidth("Visual Client") + 16, h = 19;
+        int w = tr.getWidth("PTK Client") + 16, h = 19;
         Gfx.panel(c, x, y, w, h);
-        int ex = Gfx.gradientText(c, tr, "Visual", x + 8, y + 5, 0, 0.12f, false, 1f);
+        int ex = Gfx.gradientText(c, tr, "PTK", x + 8, y + 5, 0, 0.12f, false, 1f);
         c.drawText(tr, " Client", ex, y + 5, WHITE, Gfx.shadow());
         return y + h;
     }
